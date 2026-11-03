@@ -1,6 +1,8 @@
 <!-- Stats -->
 <div align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=vitorlima-vsl&theme=aura&hide_border=true&include_all_commits=true&count_private=true&layout=compact" width="36%" /> <img align="right" alt="" height="167px" style="border-radius: 20px;" src="./img/vittu.gif"/>
+
+![JJ GH Top Langs](https://jj-ghtoplangs.alwaysdata.net/toplangs?user=vitorlima-vsl&limit=8&hide=mdx&bordercolor=22779b)
+
 </br>
 </div>
 
