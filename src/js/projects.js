@@ -285,10 +285,22 @@ const introSub = document.querySelector(".project__intro-sub");
 const introTitle = document.querySelector(".project__intro-title");
 const introText = document.querySelector(".project__intro-text");
 const filterButtons = document.querySelectorAll(".project__filter");
+const moreWrap = document.querySelector(".project__more");
 const moreBtn = document.querySelector(".project__more-btn");
 const moreBtnText = moreBtn?.querySelector(".home__button-second");
 
+const INITIAL_LIMIT = 3;
 let activeFilter = "featured";
+let expanded = false;
+
+const expandLabels = {
+  featured: "MOSTRAR TODOS OS DESTAQUES",
+  "front-end": "MOSTRAR TODOS FRONT-END",
+  "full-stack": "MOSTRAR TODOS FULL STACK",
+  mobile: "MOSTRAR TODOS MOBILE",
+  emgetis: "MOSTRAR TODOS EMGETIS",
+  all: "VER TODOS OS PROJETOS",
+};
 
 function getListByFilter(filter) {
   switch (filter) {
@@ -328,8 +340,12 @@ function updateCounts() {
 function renderProjects() {
   if (!grid) return;
 
-  const list = getListByFilter(activeFilter);
-  grid.innerHTML = list.map(projectCard).join("");
+  const fullList = getListByFilter(activeFilter);
+  const hasMore = fullList.length > INITIAL_LIMIT;
+  const visibleList =
+    expanded || !hasMore ? fullList : fullList.slice(0, INITIAL_LIMIT);
+
+  grid.innerHTML = visibleList.map(projectCard).join("");
 
   const copy = filterCopy[activeFilter] || filterCopy.featured;
   if (introSub) introSub.textContent = copy.sub;
@@ -343,13 +359,17 @@ function renderProjects() {
     btn.setAttribute("aria-pressed", String(isActive));
   });
 
-  if (moreBtn && moreBtnText) {
-    if (activeFilter === "featured") {
-      moreBtn.setAttribute("data-action", "show-all");
-      moreBtnText.textContent = `VER TODOS OS PROJETOS (${getListByFilter("all").length})`;
-    } else {
-      moreBtn.setAttribute("data-action", "show-featured");
-      moreBtnText.textContent = "VOLTAR AOS DESTAQUES";
+  if (moreWrap && moreBtn && moreBtnText) {
+    moreWrap.hidden = !hasMore;
+    if (hasMore) {
+      if (expanded) {
+        moreBtn.setAttribute("data-action", "collapse");
+        moreBtnText.textContent = "MOSTRAR MENOS";
+      } else {
+        moreBtn.setAttribute("data-action", "expand");
+        const label = expandLabels[activeFilter] || "MOSTRAR TODOS";
+        moreBtnText.textContent = `${label} (${fullList.length})`;
+      }
     }
   }
 }
@@ -365,6 +385,7 @@ function scrollToProjects() {
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     activeFilter = btn.getAttribute("data-filter") || "featured";
+    expanded = false;
     renderProjects();
   });
 });
@@ -372,9 +393,14 @@ filterButtons.forEach((btn) => {
 if (moreBtn) {
   moreBtn.addEventListener("click", () => {
     const action = moreBtn.getAttribute("data-action");
-    activeFilter = action === "show-all" ? "all" : "featured";
-    renderProjects();
-    scrollToProjects();
+    if (action === "expand") {
+      expanded = true;
+      renderProjects();
+    } else {
+      expanded = false;
+      renderProjects();
+      scrollToProjects();
+    }
   });
 }
 

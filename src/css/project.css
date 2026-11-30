@@ -15,6 +15,10 @@
   margin-top: 5rem;
 }
 
+.project__more[hidden] {
+  display: none;
+}
+
 .project__more-btn {
   display: flex;
   align-items: center;
