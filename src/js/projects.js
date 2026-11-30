@@ -302,7 +302,10 @@ function getListByFilter(filter) {
         ...fullStackEmgetis,
       ];
     case "mobile":
-      return projects.filter((p) => p.category === "mobile");
+      return [
+        ...projects.filter((p) => p.category === "mobile"),
+        ...EMGETIS_SITES.filter((s) => s.category === "mobile"),
+      ];
     case "emgetis":
       return EMGETIS_SITES;
     case "all":

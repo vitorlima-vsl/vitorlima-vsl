@@ -4,28 +4,27 @@
 export const EMGETIS_SITES = [
   {
     id: "gol-da-gente",
-    type: "EMGETIS • ESTADUAL",
-    category: "full-stack",
+    type: "MÓVEL • EMGETIS",
+    category: "mobile",
     area: "Ciência, Educação & Cultura",
-    icon: "fa-futbol",
+    icon: "fa-mobile-screen-button",
     title: "Gol da Gente",
-    desc: "Programa oficial do Governo de Sergipe (SEEL / EMGETIS) para troca de notas fiscais por ingressos digitais via QR Code em eventos esportivos, integrado ao Gov.br.",
-    tags: ["FULL STACK", "GOV.BR", "WEB & APP"],
-    link: "https://goldagente.se.gov.br/",
+    desc: "Aplicativo e plataforma oficial do Governo de Sergipe (SEEL / EMGETIS) para troca de notas fiscais por ingressos digitais via QR Code em eventos esportivos, integrado ao Gov.br.",
+    tags: ["MOBILE", "GOV.BR", "WEB & APP"],
+    link: "https://play.google.com/store/apps/details?id=br.emgetis.goldagente&hl=pt_BR",
     links: [
+      {
+        label: "Google Play",
+        url: "https://play.google.com/store/apps/details?id=br.emgetis.goldagente&hl=pt_BR",
+        icon: "fa-brands fa-google-play",
+      },
       {
         label: "Portal",
         url: "https://goldagente.se.gov.br/",
         icon: "fa-solid fa-globe",
       },
-      {
-        label: "Web App",
-        url: "https://web.goldagente.se.gov.br/",
-        icon: "fa-solid fa-futbol",
-      },
     ],
     emgetisFeatured: true,
-    includeInFullStack: true,
   },
   {
     id: "expresso-3",
