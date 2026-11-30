@@ -114,7 +114,7 @@ body {
   .header__text {
     font-size: 1.1rem;
     letter-spacing: 0.3rem;
-    padding: 0 1.6rem 0 3.4rem;
+    padding: 0 2.4rem 0 4rem;
   }
 
   /* hero stacks vertically */
@@ -214,7 +214,7 @@ body {
   .header__text {
     font-size: 1rem;
     letter-spacing: 0.22rem;
-    padding: 0 1.4rem 0 3rem;
+    padding: 0 2.4rem 0 4rem;
   }
   .header__toggle {
     width: 3.4rem;
@@ -415,9 +415,9 @@ body {
     left: 3.2rem;
   }
   .header__text {
-    padding: 0 1.2rem 0 2.8rem;
-    font-size: 0.9rem;
-    letter-spacing: 0.16rem;
+    padding: 0 2.4rem 0 3.8rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.18rem;
   }
   .header__toggle {
     width: 3rem;
@@ -682,9 +682,9 @@ body {
     display: none;
   }
   .header__text {
-    font-size: 0.85rem;
-    letter-spacing: 0.12rem;
-    padding: 0 1rem 0 2.6rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.14rem;
+    padding: 0 2rem 0 3.8rem;
   }
 
   .home__title {
