@@ -382,13 +382,15 @@
 
 .project__button span {
   opacity: 0;
+  visibility: hidden;
 
   font-size: 1rem;
   text-wrap: nowrap;
 
   position: absolute;
   right: 1.6rem;
-  transition: all 0.2s;
+  pointer-events: none;
+  transition: opacity 0.2s, visibility 0.2s;
 }
 
 .project__card:hover .project__button {
@@ -423,6 +425,7 @@
 
 .project__card:hover .project__button span {
   opacity: 1;
+  visibility: visible;
 }
 
 @media (max-width: 980px) {

@@ -1,0 +1,458 @@
+/* ============================================================
+   Identidade visual em CSS/SVG dos portais EMGETIS (41 órgãos)
+   Inspirado nos banners institucionais do projeto Transparencias
+   ============================================================ */
+
+.project__img--banner {
+  background-color: #0b2144;
+}
+
+.eb {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 14px 18px 18px;
+  color: #ffffff;
+  font-family: var(--font-gilroy), system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+  text-align: left;
+  transition: transform 0.5s ease;
+}
+
+.eb--col {
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+.project__card:hover .eb {
+  transform: scale(1.04);
+}
+
+.eb__tricolor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  display: flex;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  z-index: 5;
+}
+
+.eb__tricolor span {
+  flex: 1;
+}
+
+.eb__tricolor span:nth-child(1) {
+  background-color: #008acb;
+}
+
+.eb__tricolor span:nth-child(2) {
+  background-color: #7bb52c;
+}
+
+.eb__tricolor span:nth-child(3) {
+  background-color: #ffb400;
+}
+
+.eb__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.eb__svg {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.28));
+}
+
+.eb__img {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.28));
+}
+
+.eb__img--white {
+  width: 176px;
+  height: auto;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22));
+}
+
+.eb__body {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.eb__pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+
+.eb__pill--gold {
+  background: rgba(191, 162, 90, 0.24);
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  color: #fde68a;
+}
+
+.eb__pill--amber {
+  background: rgba(251, 191, 36, 0.2);
+  border: 1px solid rgba(252, 211, 77, 0.42);
+  color: #fde68a;
+}
+
+.eb__pill--emerald {
+  background: rgba(52, 211, 153, 0.2);
+  border: 1px solid rgba(110, 231, 183, 0.42);
+  color: #a7f3d0;
+}
+
+.eb__pill--red {
+  background: rgba(239, 68, 68, 0.24);
+  border: 1px solid rgba(248, 113, 113, 0.48);
+  color: #fecaca;
+}
+
+.eb__pill--sky {
+  background: rgba(56, 189, 248, 0.2);
+  border: 1px solid rgba(125, 211, 252, 0.4);
+  color: #bae6fd;
+}
+
+.eb__title {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.eb__title--lg {
+  font-size: 24px;
+}
+
+.eb__title--xl {
+  font-size: 32px;
+  letter-spacing: -0.02em;
+}
+
+.eb__title--sm {
+  font-size: 15px;
+  line-height: 1.15;
+}
+
+.eb__title--italic {
+  font-style: italic;
+}
+
+.eb__sub {
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.28;
+  color: rgba(224, 242, 254, 0.92);
+}
+
+.eb__sub--caps {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eb__accent-gold {
+  color: #ffb400;
+}
+
+.eb__accent-sky {
+  color: #38bdf8;
+}
+
+.eb__accent-lime {
+  color: #a3e635;
+}
+
+.eb__accent-green {
+  color: #4ade80;
+}
+
+.eb__box {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.eb__box--glass {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.eb__box--gold {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(252, 211, 77, 0.42);
+}
+
+.eb__box--emerald {
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(110, 231, 183, 0.42);
+}
+
+.eb__box--white {
+  width: 62px;
+  height: 62px;
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 5px;
+  flex-direction: column;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+.eb__dc-badge {
+  width: 58px;
+  height: 64px;
+  border-radius: 6px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.eb__dc-bar {
+  background: #1e3a8a;
+  color: #ffffff;
+  font-size: 6.5px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-align: center;
+  padding: 2px 0;
+}
+
+.eb__inmetro {
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 5px;
+  padding: 5px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.eb__divider-gold {
+  width: 92px;
+  height: 3px;
+  border-radius: 99px;
+  background: #ffb400;
+  margin: 4px 0;
+}
+
+/* Gol da Gente — identidade visual própria inspirada no portal oficial */
+.eb--gol-da-gente {
+  background: radial-gradient(circle at 25% 20%, #3b9c1f 0%, #1c6b14 55%, #0c3d0d 100%);
+}
+
+.eb__ticket {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #173a7a 0%, #102a5c 100%);
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.eb__ticket::before,
+.eb__ticket::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #1c6b14;
+  transform: translateY(-50%);
+}
+
+.eb__ticket::before {
+  left: -8px;
+}
+
+.eb__ticket::after {
+  right: -8px;
+}
+
+.eb__ticket-stripe {
+  display: flex;
+  height: 3px;
+  margin-top: 4px;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.eb__ticket-stripe span {
+  flex: 1;
+}
+
+/* Paletas institucionais dos 40 órgãos */
+.eb--acadepol { background: #222426; }
+.eb--policia-civil { background: linear-gradient(135deg, #0e2a5c 0%, #133876 50%, #0a1e42 100%); }
+.eb--policia-cientifica { background: linear-gradient(135deg, #133978 0%, #1a4996 50%, #0d2859 100%); }
+.eb--cbm { background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 50%, #450a0a 100%); }
+.eb--cbm-transparencia { background: linear-gradient(135deg, #1e293b 0%, #331821 50%, #5c1313 100%); }
+.eb--defesa-civil { background: #0c3c8c; }
+.eb--hpm { background: linear-gradient(135deg, #0f294a 0%, #163a66 50%, #0a1d36 100%); }
+.eb--adema { background: #1e4b94; }
+.eb--agrese { background: linear-gradient(135deg, #143a7b 0%, #1b4b9c 50%, #0d2754 100%); }
+.eb--bolsa-atleta { background: linear-gradient(90deg, #0284c7 0%, #0096d6 50%, #0369a1 100%); }
+.eb--cehop { background: linear-gradient(135deg, #164193 0%, #1c4da8 50%, #0f2f6e 100%); }
+.eb--cides { background: linear-gradient(135deg, #0b2144 0%, #123163 50%, #081833 100%); }
+.eb--coderse,
+.eb--der,
+.eb--emdagro,
+.eb--fhs,
+.eb--renascer,
+.eb--seasic,
+.eb--sergipeprevidencia { background: #21519c; }
+.eb--desenvolvese { background: #073b8a; }
+.eb--edoc-sergipe { background: linear-gradient(135deg, #0f2442 0%, #16335e 50%, #0a182e 100%); }
+.eb--emgetis { background: linear-gradient(135deg, #00438e 0%, #0052ab 50%, #003470 100%); }
+.eb--fapitec { background: #104291; }
+.eb--funesa,
+.eb--funesa-transparencia { background: #1b4b99; }
+.eb--icms-social { background: linear-gradient(135deg, #0d2d5e 0%, #133e7c 50%, #091f42 100%); }
+.eb--itps,
+.eb--serese { background: #093b84; }
+.eb--observatorio { background: linear-gradient(135deg, #0c2348 0%, #143569 50%, #081833 100%); }
+.eb--olimpiada-ambiental { background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #043927 100%); }
+.eb--pge,
+.eb--sejuc { background: #13418c; }
+.eb--pnab { background: linear-gradient(135deg, #1a1648 0%, #251f63 50%, #110e30 100%); }
+.eb--portal-contribuinte { background: linear-gradient(135deg, #103778 0%, #164694 50%, #0b2552 100%); }
+.eb--procon { background: #24539c; }
+.eb--pronese { background: linear-gradient(135deg, #0c3559 0%, #114875 50%, #08243d 100%); }
+.eb--ses { background: #0e428c; }
+.eb--seagri,
+.eb--sedetec { background: #1e4b94; }
+.eb--sergipetec { background: linear-gradient(135deg, #091e3a 0%, #102d54 50%, #061428 100%); }
+
+/* ============================================================
+   Subseção EMGETIS & subfiltros dentro de #projetos
+   ============================================================ */
+.project__subsection {
+  margin-top: 6.4rem;
+  padding-top: 4.8rem;
+  border-top: 2px solid var(--clr-blue-border);
+}
+
+.project__subsection[hidden] {
+  display: none;
+}
+
+.project__subintro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  margin-bottom: 3.6rem;
+}
+
+.project__subintro-eyebrow {
+  color: var(--clr-yellow);
+  font-size: 1.15rem;
+  letter-spacing: 0.5rem;
+  text-transform: uppercase;
+}
+
+.project__subintro-title {
+  color: var(--clr-white);
+  font-size: 3rem;
+}
+
+.project__subintro-text {
+  max-width: 640px;
+  color: var(--clr-white-sdw);
+  font-size: 1.35rem;
+  line-height: 1.65;
+}
+
+.project__subfilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 1.4rem;
+}
+
+.project__subfilter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.4rem;
+
+  background-color: var(--clr-blue-border);
+  border: 2px solid var(--clr-blue-dark);
+  border-radius: 0.6rem;
+  color: var(--clr-white-sdw);
+  font-family: var(--font-gilroy);
+  font-size: 1.1rem;
+  letter-spacing: 0.08rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.project__subfilter:hover {
+  border-color: var(--clr-yellow);
+  color: var(--clr-white);
+}
+
+.project__subfilter:focus-visible {
+  outline: 2px solid var(--clr-yellow);
+  outline-offset: 2px;
+}
+
+.project__subfilter--active,
+.project__subfilter--active:hover {
+  background-color: var(--clr-yellow);
+  border-color: var(--clr-yellow);
+  color: var(--clr-blue-border);
+}
+
+.project__subfilter-count {
+  font-size: 1rem;
+  opacity: 0.85;
+}
