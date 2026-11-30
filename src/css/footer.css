@@ -1,116 +1,106 @@
 .footer {
-  --footer-panel-height: clamp(23rem, 16vw, 27rem);
-  --footer-nav-top-space: clamp(18rem, 12vw, 20rem);
+  --footer-card-width: min(1200px, calc(100% - 12rem));
+  --footer-notch-gap: 1.8rem;
+  --footer-notch-radius: 1.6rem;
+  --footer-notch-border: 3px;
+  --footer-card-rise: 43%;
+  --footer-notch-width: calc(
+    var(--footer-card-width) + (var(--footer-notch-gap) * 2) +
+      (var(--footer-notch-border) * 2)
+  );
+  --footer-nav-top-space: clamp(5.6rem, 5vw, 7.6rem);
   --footer-nav-bottom-space: clamp(4.8rem, 4vw, 6rem);
 
   width: 100%;
-
   background-color: var(--clr-blue-border);
   overflow-x: clip;
-
   position: relative;
 }
 
-.footer__square {
-  width: 19%;
-  height: 50px;
-
-  background-color: var(--clr-blue-border);
-  border-top: 3px solid var(--clr-blue-dark);
-
-  position: absolute;
-  top: 0;
-}
-
-.footer__square--left {
-  border-right: 3px solid var(--clr-blue-dark);
-  border-radius: 0 1.6rem 0 0;
-
-  left: 0;
-}
-
-.footer__square--right {
-  border-left: 3px solid var(--clr-blue-dark);
-  border-radius: 1.6rem 0 0 0;
-
-  right: 0;
-}
-
-.footer__absolute {
-  position: absolute;
-  top: -73px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
+.footer__top {
+  position: relative;
+  width: 100%;
+  padding-bottom: calc(var(--footer-notch-gap) + var(--footer-notch-border));
+  background-color: var(--clr-blue-bg);
 }
 
 .footer__header {
-  width: min(1200px, calc(100vw - 4rem));
-  height: 170px;
+  width: var(--footer-card-width);
+  min-height: 170px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 3.6rem;
+  padding: 2.8rem 3.6rem;
 
   background-color: var(--clr-blue-border);
-  border: 3px solid var(--clr-blue-dark);
-  border-radius: 1.6rem;
+  border: var(--footer-notch-border) solid var(--clr-blue-dark);
+  border-radius: var(--footer-notch-radius);
   overflow: hidden;
 
   position: relative;
-  z-index: 1000;
+  z-index: 10;
 }
 
-/* Painel azul-claro que conecta o card ao fundo da página.
-   Vai do meio do card até ~73px abaixo dele (= topo do footer), preenchendo
-   a área das aberturas dos notches com azul-claro contínuo. */
-.footer__background {
-  display: block;
-  width: 103%;
-  height: var(--footer-panel-height);
-  height: 70%;
-  background-color: var(--clr-blue-bg);
-  border: 3px solid var(--clr-blue-dark);
-  border-top: 0;
-  border-radius: 0 0 1.6rem 1.6rem;
-
+/* Recorte côncavo contínuo: abas laterais arredondadas para baixo
+   conectadas sem degrau às bordas verticais do painel central. */
+.footer__cutout {
   position: absolute;
-  left: 50%;
-  top: 42.7%;
-  transform: translate(-50%, 0);
+  top: var(--footer-card-rise);
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 1;
+
+  display: grid;
+  grid-template-columns: 1fr var(--footer-notch-width) 1fr;
+  grid-template-rows: 1fr;
+  background: linear-gradient(
+    to bottom,
+    var(--clr-blue-bg) 0,
+    var(--clr-blue-bg) calc(var(--footer-notch-radius) + 2px),
+    var(--clr-blue-border) calc(var(--footer-notch-radius) + 2px),
+    var(--clr-blue-border) 100%
+  );
+  pointer-events: none;
 }
 
-/* Abas laterais que ligam o painel claro ao fundo da página (valores originais SET4) */
-/* .footer__background::before,
-.footer__background::after {
-  content: "";
-  display: block;
-  width: 50px;
-  height: 50px;
-  
-  background-color: var(--clr-blue-);
-
-  position: absolute;
-  top: -35px;
-  z-index: 999;
-} */
-
-.footer__background::before {
-
-  border-right:  3px solid red;
-  border-top: 3px solid red;
-  left: -53px;
-  top: 0%;
-  border-radius: 100%;
-  border-top-right-radius: 30%;
-  border-bottom-right-radius: 0%;
-  border-top-left-radius: 0%;
+.footer__wing {
+  grid-row: 1;
+  align-self: start;
+  height: calc(var(--footer-notch-radius) + 6px);
+  background-color: var(--clr-blue-border);
+  border-top: var(--footer-notch-border) solid var(--clr-blue-dark);
+  position: relative;
+  z-index: 2;
 }
 
-.footer__background::after {
-  right: -35px;
+.footer__wing--left {
+  grid-column: 1;
+  margin-right: calc(var(--footer-notch-border) * -1);
+  border-right: var(--footer-notch-border) solid var(--clr-blue-dark);
+  border-top-right-radius: var(--footer-notch-radius);
+}
+
+.footer__wing--right {
+  grid-column: 3;
+  margin-left: calc(var(--footer-notch-border) * -1);
+  border-left: var(--footer-notch-border) solid var(--clr-blue-dark);
+  border-top-left-radius: var(--footer-notch-radius);
+}
+
+.footer__notch {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  height: calc(100% - var(--footer-notch-radius));
+  background-color: var(--clr-blue-bg);
+  border-left: var(--footer-notch-border) solid var(--clr-blue-dark);
+  border-right: var(--footer-notch-border) solid var(--clr-blue-dark);
+  border-bottom: var(--footer-notch-border) solid var(--clr-blue-dark);
+  border-radius: 0 0 var(--footer-notch-radius) var(--footer-notch-radius);
+  position: relative;
+  z-index: 1;
 }
 
 .footer__header span {
@@ -131,20 +121,30 @@
   margin-right: 1.2rem;
 
   position: relative;
-  z-index: 1000;
+  z-index: 20;
 }
 
 .footer__social {
+  position: relative;
+  width: 5.6rem;
+  height: 5.6rem;
   display: flex;
   align-items: center;
   justify-content: center;
 
+  border-radius: 1.4rem;
   text-decoration: none;
+  cursor: pointer;
+}
+
+.footer__social:focus-visible {
+  outline: 2px solid var(--clr-yellow);
+  outline-offset: 4px;
 }
 
 .footer__icon {
-  width: 5.6rem;
-  height: 5.6rem;
+  width: 100%;
+  height: 100%;
   display: flex !important;
   align-items: center;
   justify-content: center;
@@ -157,7 +157,8 @@
 
   position: relative;
   z-index: 50;
-  transition: all 0.3s;
+  pointer-events: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .footer__line {
@@ -167,8 +168,12 @@
   background-color: var(--clr-blue-dark);
 
   position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   z-index: 40;
-  transition: all 0.9s;
+  pointer-events: none;
+  transition: height 0.6s ease;
 }
 
 .footer__play {
@@ -177,19 +182,23 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding-left: 0.3rem;
+  padding-left: 0.25rem;
 
   background-color: var(--clr-white);
   border-radius: 50%;
+  font-size: 0.9rem;
   opacity: 0;
 
   position: absolute;
-  bottom: 30px;
+  left: 50%;
+  bottom: 50%;
+  transform: translateX(-50%);
   z-index: 60;
-  transition: all .5s;
+  pointer-events: none;
+  transition: bottom 0.4s ease, opacity 0.4s ease;
 }
 
-.footer__social:first-child > .footer__icon {
+.footer__social:nth-child(1) > .footer__icon {
   background-color: #e64080;
 }
 
@@ -205,16 +214,12 @@
   background-color: #000;
 }
 
-.footer__social:nth-child(5) > .footer__icon {
-  background-color: #db3030;
-}
-
-.footer__social:first-child > .footer__play {
+.footer__social:nth-child(1) > .footer__play {
   color: #e64080;
 }
 
 .footer__social:nth-child(2) > .footer__play {
-  color: #40e672;
+  color: #2dd660;
 }
 
 .footer__social:nth-child(3) > .footer__play {
@@ -225,17 +230,21 @@
   color: #000;
 }
 
-.footer__social:nth-child(5) > .footer__play {
-  color: #e64040;
-}
-
-.footer__social:hover .footer__line {
+.footer__social:hover .footer__line,
+.footer__social:focus-visible .footer__line {
   height: 300px;
 }
 
-.footer__social:hover > .footer__play {
-  bottom: 43px;
+.footer__social:hover .footer__play,
+.footer__social:focus-visible .footer__play {
+  bottom: calc(100% - 1rem);
   opacity: 1;
+}
+
+.footer__social:hover .footer__icon,
+.footer__social:focus-visible .footer__icon {
+  transform: translateY(-2px);
+  box-shadow: 0 0.8rem 1.8rem rgba(1, 53, 126, 0.5);
 }
 
 .footer__nav {
@@ -246,6 +255,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 2.4rem;
 
   position: relative;
   z-index: 20;
@@ -255,6 +265,7 @@
   display: flex;
   align-items: center;
   height: 100%;
+  flex-shrink: 0;
 }
 
 .footer__balls {
@@ -299,20 +310,26 @@
 .footer__text {
   color: var(--clr-white);
   font-size: 1.2rem;
-  letter-spacing: 0.5rem;
+  letter-spacing: 0.4rem;
+  white-space: nowrap;
+  text-align: left;
 
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width: 20rem;
   height: 100%;
   padding-left: 1rem;
+}
+
+.footer__navigation .header__list {
+  gap: 4rem;
 }
 
 .footer__copy {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+  flex-shrink: 0;
 }
 
 .footer__copy span {

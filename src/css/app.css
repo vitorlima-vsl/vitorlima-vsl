@@ -1,6 +1,8 @@
 @import url(header.css);
 @import url(home.css);
+@import url(about.css);
 @import url(project.css);
+@import url(experience.css);
 @import url(services.css);
 @import url(post.css);
 @import url(footer.css);
@@ -28,8 +30,8 @@
 
   --header-top: 4rem;
   --header-height: 8rem;
-  --header-gap: 2rem;
-  --header-offset: calc(var(--header-top) + var(--header-height) + var(--header-gap) - 70px);
+  --header-gap: 2.4rem;
+  --header-offset: calc(var(--header-top) + var(--header-height) + var(--header-gap));
 }
 
 * {
@@ -42,11 +44,12 @@ html {
   font-size: 62.5%;
   letter-spacing: 0.15rem;
   scroll-behavior: smooth;
-  scroll-padding-top: var(--header-offset);
 }
 
+#inicio,
 #sobre,
 #projetos,
+#experiencia,
 #skills {
   scroll-margin-top: var(--header-offset);
 }

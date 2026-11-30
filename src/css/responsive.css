@@ -4,7 +4,8 @@
    ============================================================ */
 
 /* ── Prevent horizontal scroll globally ──────────────────── */
-html, body {
+html,
+body {
   max-width: 100%;
   overflow-x: hidden;
 }
@@ -15,14 +16,13 @@ html, body {
     width: 94%;
   }
   .header__list {
-    gap: 4rem;
+    gap: 3rem;
   }
-  .footer__background {
-    width: 103%;
+  .footer {
+    --footer-card-width: min(1200px, calc(100% - 10rem));
   }
-  .footer__background::before,
-  .footer__background::after {
-    display: none;
+  .footer__navigation .header__list {
+    gap: 2.8rem;
   }
 }
 
@@ -33,15 +33,23 @@ html, body {
     --header-height: 6.4rem;
     --header-gap: 1.6rem;
   }
- 
+
   .header {
     flex-wrap: wrap;
     overflow: visible;
   }
- .header__navResponsiv{
-    flex: 1; height: 100%; display: flex; align-items: center; border: 3px solid #003e96; border-radius: 0 1rem 1rem 0; padding-right: 6px;
+
+  .header__navResponsiv {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    border: 3px solid var(--clr-blue-border);
+    border-radius: 0 1rem 1rem 0;
+    padding-right: 6px;
     background-color: var(--clr-blue-bg);
   }
+
   .header__toggle {
     display: flex;
     order: 2;
@@ -80,36 +88,33 @@ html, body {
     overflow: hidden;
   }
 
-  .header__list {
+  .header__nav .header__list {
     flex-direction: column;
     gap: 0;
     width: 100%;
     padding: 0.8rem 0;
   }
 
-  .header__item {
+  .header__nav .header__item {
     width: 100%;
   }
 
-  .header__item a {
+  .header__nav .header__item a {
     display: block;
     width: 100%;
     padding: 1.4rem 2rem;
     font-size: 1.4rem;
     text-align: center;
   }
-/* 
+
   .header__medias {
-    order: 3;
-    padding-right: 2.4rem;
-    
-  } */
-    .header__medias {
     display: none;
   }
 
   .header__text {
-    width: 16rem;
+    font-size: 1.1rem;
+    letter-spacing: 0.3rem;
+    padding: 0 1.6rem 0 3.4rem;
   }
 
   /* hero stacks vertically */
@@ -140,9 +145,23 @@ html, body {
     margin-right: 0;
   }
 
+  /* about: stack story above milestones */
+  .about__layout {
+    grid-template-columns: 1fr;
+  }
+
   /* projects: 2 columns */
   .project__grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* experience */
+  .experience__card {
+    padding: 2.6rem 3rem;
+  }
+  .experience__tags::before {
+    width: calc(100% + 6rem);
+    left: -3rem;
   }
 
   /* skills: full width card */
@@ -160,6 +179,26 @@ html, body {
   .services__name {
     width: 280px;
   }
+
+  /* footer */
+  .footer {
+    --footer-card-width: calc(100% - 9rem);
+    --footer-notch-gap: 1.5rem;
+    --footer-notch-radius: 1.5rem;
+  }
+  .footer__nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.8rem;
+    text-align: center;
+  }
+  .footer__navigation .header__list {
+    gap: 2.4rem;
+    flex-wrap: wrap;
+  }
+  .footer__copy {
+    align-items: center;
+  }
 }
 
 /* ── 768 tablet portrait ─────────────────────────────────── */
@@ -173,20 +212,15 @@ html, body {
     width: calc(100% - 2.4rem);
   }
   .header__text {
-    width: 12rem;
     font-size: 1rem;
-    letter-spacing: 0.25rem;
-    padding-left: 3rem;
+    letter-spacing: 0.22rem;
+    padding: 0 1.4rem 0 3rem;
   }
   .header__toggle {
     width: 3.4rem;
     height: 3.4rem;
     font-size: 1.4rem;
   }
-  /* .header__medias {
-    gap: 0.6rem;
-    padding-right: 1.6rem;
-  } */
   .header__link {
     width: 3.4rem;
     height: 3.4rem;
@@ -198,64 +232,108 @@ html, body {
     font-size: 9rem;
   }
 
+  /* about */
+  .about {
+    margin-bottom: 10rem;
+    padding: 1rem 2rem 0;
+  }
+  .about__intro {
+    margin-bottom: 4rem;
+  }
+  .about__story {
+    padding: 2.8rem 2.4rem;
+  }
+  .about__lead {
+    font-size: 1.8rem;
+  }
+
   /* projects: single column */
   .project__grid {
     grid-template-columns: 1fr;
   }
   .project {
+    margin-bottom: 10rem;
     padding-left: 2rem;
     padding-right: 2rem;
   }
 
-  /* ── Footer simplificado no mobile ──────────────────────────
-     O card flutuante (absolute, top:-73px) sobrepunha o nav no mobile.
-     Aqui ele entra no fluxo normal, rente às bordas, e a decoração
-     (squares + background claro) é escondida para não criar quebras. */
-  .footer__absolute {
-    position: static;
-    transform: none;
-    width: 100%;
+  /* experience */
+  .experience {
+    margin-bottom: 10rem;
+    padding: 1rem 2rem 0;
   }
-  .footer__square {
-    display: none;
+  .experience__intro {
+    margin-bottom: 4.4rem;
   }
-  .footer__background {
-    display: none;
+  .experience__timeline {
+    padding-left: 3.4rem;
+  }
+  .experience__timeline::before {
+    left: 1rem;
+  }
+  .experience__node {
+    left: -3.4rem;
+    top: 2.6rem;
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+  .experience__node::after {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+  .experience__card {
+    padding: 2.4rem;
+  }
+  .experience__tags::before {
+    width: calc(100% + 4.8rem);
+    left: -2.4rem;
+  }
+
+  /* ── Footer com card flutuante e recorte arredondado preservados ── */
+  .footer {
+    --footer-card-width: calc(100% - 8.4rem);
+    --footer-notch-gap: 1.4rem;
+    --footer-notch-radius: 1.4rem;
+    --footer-card-rise: 40%;
   }
   .footer__header {
-    width: auto;
-    height: auto;
-    margin: 0 1.6rem;
+    min-height: 0;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 2.4rem;
-    padding: 3rem 2.4rem;
-    border: none;
+    gap: 2.2rem;
+    padding: 2.8rem 2.4rem;
   }
   .footer__header span {
     flex: none;
     width: 100%;
     padding-right: 0;
     text-align: center;
+    font-size: 2.6rem;
   }
   .footer__socials {
     margin-right: 0;
     justify-content: center;
   }
-  /* nav stacks below the card (no more overlap) */
   .footer__nav {
     flex-direction: column;
     gap: 3.2rem;
-    padding: 4rem 2rem;
+    padding: 4.8rem 2rem 4rem;
     text-align: center;
+  }
+  .footer__navigation .header__list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.4rem 2.4rem;
   }
   .footer__copy {
     align-items: center;
   }
 
   /* skills: break into two rows */
-  /* tabs wrap so they never overflow narrow screens */
+  .services {
+    margin-bottom: 8rem;
+  }
   .services__buttons {
     flex-wrap: wrap;
     height: auto;
@@ -268,7 +346,6 @@ html, body {
     padding: 0 2.4rem;
   }
 
-  /* skills go full column from tablet down — avoids row overflow */
   .services__card {
     flex-direction: column;
     align-items: center;
@@ -338,23 +415,15 @@ html, body {
     left: 3.2rem;
   }
   .header__text {
-    width: auto;
-    flex: 1;
-    min-width: 0;
-    padding-left: 3rem;
+    padding: 0 1.2rem 0 2.8rem;
     font-size: 0.9rem;
-    letter-spacing: 0.2rem;
+    letter-spacing: 0.16rem;
   }
   .header__toggle {
     width: 3rem;
     height: 3rem;
     font-size: 1.2rem;
   }
-  /* socials still visible but smaller */
-  /* .header__medias {
-    padding-right: 1rem;
-    gap: 0.4rem;
-  } */
   .header__link {
     width: 2.8rem;
     height: 2.8rem;
@@ -377,11 +446,42 @@ html, body {
     width: 100%;
   }
 
+  /* about */
+  .about {
+    padding: 0 1.6rem;
+    margin-bottom: 8rem;
+  }
+  .about__title {
+    font-size: 2.8rem;
+    letter-spacing: 0.05rem;
+  }
+  .about__story {
+    padding: 2.2rem 2rem;
+    gap: 2rem;
+  }
+  .about__lead {
+    font-size: 1.6rem;
+  }
+  .about__education {
+    align-items: flex-start;
+  }
+  .about__milestones {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+  .about__milestone {
+    padding: 2rem;
+  }
+  .about__milestone-year {
+    font-size: 3.4rem;
+  }
+
   /* projects */
   .project {
     padding-left: 1.6rem;
     padding-right: 1.6rem;
     padding-top: 0px !important;
+    margin-bottom: 8rem;
   }
   .project__intro-sub {
     text-align: center;
@@ -396,6 +496,16 @@ html, body {
     font-size: 1.3rem;
     letter-spacing: 0.05rem;
   }
+  .project__filters {
+    width: 100%;
+    gap: 0.4rem;
+    padding: 0.4rem;
+  }
+  .project__filter {
+    padding: 0.65rem 1.2rem;
+    font-size: 1.05rem;
+    letter-spacing: 0.08rem;
+  }
   .project__header,
   .project__text {
     padding-left: 2rem;
@@ -406,25 +516,80 @@ html, body {
     margin-right: 2rem;
     height: 160px;
   }
-  .project__button {
-    margin-left: 2rem;
-    margin-right: 2rem;
+  .project__actions {
+    margin: 2.4rem 2rem;
   }
-  /* fix the cut-line width on phones */
   .project__tags::before {
     width: calc(100% + 4rem);
     left: -2rem;
   }
 
-  /* "ver todos" button */
   .project__more-btn .home__button-second {
     font-size: 1.1rem;
     padding: 0 1.6rem;
   }
 
+  /* experience */
+  .experience {
+    padding: 0 1.6rem;
+    margin-bottom: 8rem;
+  }
+  .experience__title {
+    font-size: 2.8rem;
+    letter-spacing: 0.05rem;
+  }
+  .experience__text {
+    font-size: 1.3rem;
+    letter-spacing: 0.05rem;
+  }
+  .experience__timeline {
+    padding-left: 2.6rem;
+    gap: 2rem;
+  }
+  .experience__timeline::before {
+    left: 0.8rem;
+  }
+  .experience__node {
+    left: -2.6rem;
+    top: 2.2rem;
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+  .experience__node::after {
+    width: 0.7rem;
+    height: 0.7rem;
+  }
+  .experience__card {
+    padding: 2rem;
+    gap: 1.6rem;
+  }
+  .experience__card-top {
+    flex-wrap: nowrap;
+    gap: 1.2rem;
+  }
+  .experience__icon {
+    width: 3.4rem;
+    height: 3.4rem;
+    font-size: 1.4rem;
+  }
+  .experience__role {
+    font-size: 2rem;
+  }
+  .experience__company {
+    font-size: 1.25rem;
+  }
+  .experience__desc {
+    font-size: 1.3rem;
+  }
+  .experience__tags::before {
+    width: calc(100% + 4rem);
+    left: -2rem;
+  }
+
   /* skills */
   .services {
     padding: 0 1.6rem;
+    margin-bottom: 7rem;
   }
   .services__title {
     font-size: 3.2rem;
@@ -441,7 +606,6 @@ html, body {
     padding: 0.8rem 1.6rem;
     font-size: 1.2rem;
   }
-  /* on narrow phones the row layout overflows — go column */
   .services__card {
     flex-direction: column;
     align-items: center;
@@ -475,23 +639,36 @@ html, body {
     max-width: 180px;
   }
 
-  /* footer (card já é static/coluna desde 768px) */
+  /* footer */
+  .footer {
+    --footer-card-width: calc(100% - 7.6rem);
+    --footer-notch-gap: 1.2rem;
+    --footer-notch-radius: 1.2rem;
+    --footer-card-rise: 38%;
+  }
+  .footer__header {
+    padding: 2.4rem 1.8rem;
+    gap: 2rem;
+  }
   .footer__header span {
     font-size: 2.2rem;
   }
   .footer__socials {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 1.6rem;
+    gap: 1.2rem;
   }
-  .footer__icon {
+  .footer__social {
     width: 5rem;
     height: 5rem;
+  }
+  .footer__icon {
     font-size: 2rem;
+    border-width: 3px;
   }
   .footer__navigation .header__list {
     flex-direction: column;
-    gap: 1.6rem;
+    gap: 1.2rem;
   }
 }
 
@@ -501,17 +678,57 @@ html, body {
     font-size: 52%;
   }
 
-  /* header: hide socials at this extreme width to avoid overflow */
   .header__medias {
     display: none;
   }
   .header__text {
     font-size: 0.85rem;
-    letter-spacing: 0.15rem;
+    letter-spacing: 0.12rem;
+    padding: 0 1rem 0 2.6rem;
   }
 
   .home__title {
     font-size: 7rem;
+  }
+
+  /* about & experience */
+  .about,
+  .experience {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+  .about__title,
+  .experience__title {
+    font-size: 2.4rem;
+    letter-spacing: 0;
+  }
+  .about__lead,
+  .about__note,
+  .about__milestone-desc,
+  .experience__text,
+  .experience__desc {
+    letter-spacing: 0;
+  }
+  .about__story {
+    padding: 1.8rem 1.6rem;
+  }
+  .experience__timeline {
+    padding-left: 2.2rem;
+  }
+  .experience__timeline::before {
+    left: 0.7rem;
+  }
+  .experience__node {
+    left: -2.2rem;
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+  .experience__card {
+    padding: 1.8rem 1.6rem;
+  }
+  .experience__tags::before {
+    width: calc(100% + 3.2rem);
+    left: -1.6rem;
   }
 
   /* projects — kill letter-spacing on prose at this width */
@@ -538,16 +755,15 @@ html, body {
     margin-left: 1.6rem;
     margin-right: 1.6rem;
   }
-  .project__button {
-    margin-left: 1.6rem;
-    margin-right: 1.6rem;
+  .project__actions {
+    margin: 2rem 1.6rem;
   }
   .project__tags::before {
     width: calc(100% + 3.2rem);
     left: -1.6rem;
   }
 
-  /* skills: icon beside name, feats below */
+  /* skills */
   .services__card {
     gap: 1rem;
   }
@@ -556,5 +772,29 @@ html, body {
   }
   .services__feat {
     max-width: 160px;
+  }
+
+  /* footer */
+  .footer {
+    --footer-card-width: calc(100% - 6.6rem);
+    --footer-notch-gap: 1rem;
+    --footer-notch-radius: 1.1rem;
+    --footer-card-rise: 38%;
+  }
+  .footer__header {
+    padding: 2.2rem 1.4rem;
+  }
+  .footer__header span {
+    font-size: 2rem;
+  }
+  .footer__socials {
+    gap: 1rem;
+  }
+  .footer__social {
+    width: 4.6rem;
+    height: 4.6rem;
+  }
+  .footer__icon {
+    font-size: 1.8rem;
   }
 }
