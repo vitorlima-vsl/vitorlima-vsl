@@ -1,11 +1,7 @@
-import {
-  EMGETIS_CATEGORIES,
-  EMGETIS_SITES,
-  renderEmgetisBanner,
-} from "./emgetisSites.js";
+import { EMGETIS_SITES, renderEmgetisBanner } from "./emgetisSites.js";
 
-// Dados dos projetos do portfólio.
-// Ordem solicitada: 1-3 destaques principais, 4-6 Portal da Prefeitura, Transparência e Catálogo Cultural (Mapa Cultural),
+// Projetos principais do portfólio.
+// Ordem: 1-3 destaques originais, 4-6 Portal da Prefeitura, Transparência e Catálogo Cultural (Mapa Cultural),
 // seguidos pelos novos projetos em destaque e demais itens do portfólio.
 const projects = [
   {
@@ -172,14 +168,20 @@ const projects = [
   },
 ];
 
-const emgetisFeatured = EMGETIS_SITES.filter((s) => s.emgetisFeatured);
-const mainFeatured = projects.filter((p) => p.featured);
+// Destaques gerais: 10 principais + Gol da Gente, Expresso 3, Keycloak e SES (Saúde)
+const emgetisFeaturedOrder = ["gol-da-gente", "expresso-3", "keycloak", "ses"];
+const emgetisFeatured = emgetisFeaturedOrder
+  .map((id) => EMGETIS_SITES.find((s) => s.id === id))
+  .filter(Boolean);
+
+const featuredList = [...projects.filter((p) => p.featured), ...emgetisFeatured];
+const fullStackEmgetis = EMGETIS_SITES.filter((s) => s.includeInFullStack);
 
 const filterCopy = {
   featured: {
     sub: "// MEU TRABALHO",
     title: "Projetos em Destaque",
-    text: "Os principais projetos em que atuei diretamente — da DITIN e Ia Grow aos destaques do Governo de Sergipe na EMGETIS.",
+    text: "Uma seleção dos projetos em que tive participação mais ativa nas escolhas e implementações.",
   },
   "front-end": {
     sub: "// FRONT-END & UI",
@@ -189,7 +191,7 @@ const filterCopy = {
   "full-stack": {
     sub: "// FULL STACK",
     title: "Projetos Full Stack",
-    text: "Aplicações completas integrando front-end, back-end, APIs e banco de dados em produção.",
+    text: "Aplicações completas integrando front-end, back-end, APIs, autenticação e banco de dados.",
   },
   mobile: {
     sub: "// MOBILE",
@@ -198,48 +200,62 @@ const filterCopy = {
   },
   emgetis: {
     sub: "// EMGETIS • GOVERNO DE SERGIPE",
-    title: "Sites Desenvolvidos na EMGETIS",
-    text: "Sistemas e portais oficiais do Estado de Sergipe — incluindo o Gol da Gente e os 40 órgãos sob o domínio .se.gov.br.",
+    title: "Projetos EMGETIS",
+    text: "Sistemas corporativos (Expresso 3, Keycloak, LDAP), Gol da Gente e portais oficiais do Estado de Sergipe.",
   },
   all: {
     sub: "// PORTFÓLIO COMPLETO",
     title: "Todos os Projetos",
-    text: "Todos os projetos individuais, em equipe e o catálogo completo de portais estaduais da EMGETIS.",
+    text: "Todos os projetos nos quais participei — individuais, em equipe e portais estaduais da EMGETIS.",
   },
 };
 
-function projectCard(p, index, defaultLabel = "VER PROJETO") {
+function projectCard(p, index) {
   const num = String(index + 1).padStart(2, "0");
   const tags = p.tags.map((t) => `<span>${t}</span>`).join("");
-  const links = p.links ?? [
-    { label: defaultLabel, url: p.link, icon: "fa-solid fa-play" },
-  ];
 
-  const actions = links
-    .map(
-      (l) => `
-    <a
-      href="${l.url}"
-      target="_blank"
-      rel="noopener"
-      class="project__button${links.length > 1 ? " project__button--multi" : ""}"
-      aria-label="${l.label} — ${p.title}"
-      title="${l.label}"
-    >
-      <div class="project__button-square"></div>
-      <i class="${l.icon}" aria-hidden="true"></i>
-      <span>${l.label.toUpperCase()}</span>
-    </a>
-  `
-    )
-    .join("");
+  let actions = "";
+  if (p.internal) {
+    actions = `
+      <span class="project__internal">
+        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+        SISTEMA INTERNO • EMGETIS
+      </span>
+    `;
+  } else {
+    const defaultLabel = p.id ? "ACESSAR PORTAL" : "VER PROJETO";
+    const links = p.links ?? [
+      { label: defaultLabel, url: p.link, icon: "fa-solid fa-play" },
+    ];
+
+    actions = links
+      .map(
+        (l) => `
+      <a
+        href="${l.url}"
+        target="_blank"
+        rel="noopener"
+        class="project__button${links.length > 1 ? " project__button--multi" : ""}"
+        aria-label="${l.label} — ${p.title}"
+        title="${l.label}"
+      >
+        <div class="project__button-square"></div>
+        <i class="${l.icon}" aria-hidden="true"></i>
+        <span>${l.label.toUpperCase()}</span>
+      </a>
+    `
+      )
+      .join("");
+  }
 
   const media = p.id
     ? `<div class="project__img project__img--banner">${renderEmgetisBanner(p.id)}</div>`
     : `<div class="project__img"><img src="${p.img}" alt="${p.title}" loading="lazy" /></div>`;
 
+  const isMulti = !p.internal && p.links && p.links.length > 1;
+
   return `
-    <article class="project__card${links.length > 1 ? " project__card--multi" : ""}" data-category="${p.category}">
+    <article class="project__card${isMulti ? " project__card--multi" : ""}" data-category="${p.category}">
       <div class="project__header">
         <div class="project__type">
           <span>${num}</span>
@@ -265,7 +281,6 @@ function projectCard(p, index, defaultLabel = "VER PROJETO") {
 
 const section = document.getElementById("projetos");
 const grid = document.querySelector(".project__grid");
-const subsection = document.querySelector(".project__subsection");
 const introSub = document.querySelector(".project__intro-sub");
 const introTitle = document.querySelector(".project__intro-title");
 const introText = document.querySelector(".project__intro-text");
@@ -273,167 +288,66 @@ const filterButtons = document.querySelectorAll(".project__filter");
 const moreBtn = document.querySelector(".project__more-btn");
 const moreBtnText = moreBtn?.querySelector(".home__button-second");
 
-const state = {
-  filter: "featured", // "featured" | "front-end" | "full-stack" | "mobile" | "emgetis" | "all"
-  emgetisArea: "Todos",
-};
+let activeFilter = "featured";
+
+function getListByFilter(filter) {
+  switch (filter) {
+    case "featured":
+      return featuredList;
+    case "front-end":
+      return projects.filter((p) => p.category === "front-end");
+    case "full-stack":
+      return [
+        ...projects.filter((p) => p.category === "full-stack"),
+        ...fullStackEmgetis,
+      ];
+    case "mobile":
+      return projects.filter((p) => p.category === "mobile");
+    case "emgetis":
+      return EMGETIS_SITES;
+    case "all":
+      return [...projects, ...EMGETIS_SITES];
+    default:
+      return featuredList;
+  }
+}
 
 function updateCounts() {
-  const counts = {
-    featured: mainFeatured.length + emgetisFeatured.length,
-    "front-end": projects.filter((p) => p.category === "front-end").length,
-    "full-stack":
-      projects.filter((p) => p.category === "full-stack").length +
-      emgetisFeatured.length,
-    mobile: projects.filter((p) => p.category === "mobile").length,
-    emgetis: EMGETIS_SITES.length,
-    all: projects.length + EMGETIS_SITES.length,
-  };
-
   filterButtons.forEach((btn) => {
     const key = btn.getAttribute("data-filter");
     const badge = btn.querySelector(".project__filter-count");
-    if (badge && key in counts) {
-      badge.textContent = String(counts[key]);
+    if (badge && key) {
+      badge.textContent = String(getListByFilter(key).length);
     }
   });
 }
 
-function renderEmgetisSubfilters() {
-  return `
-    <div class="project__subfilters" role="group" aria-label="Filtrar portais EMGETIS por área">
-      ${EMGETIS_CATEGORIES.map((area) => {
-        const count =
-          area === "Todos"
-            ? EMGETIS_SITES.length
-            : EMGETIS_SITES.filter((s) => s.area === area).length;
-        const active = area === state.emgetisArea;
-        return `
-          <button
-            type="button"
-            class="project__subfilter${active ? " project__subfilter--active" : ""}"
-            data-emgetis-area="${area}"
-            aria-pressed="${String(active)}"
-          >
-            <span>${area}</span>
-            <span class="project__subfilter-count">(${count})</span>
-          </button>`;
-      }).join("")}
-    </div>
-  `;
-}
-
-function renderEmgetisCatalogBlock(eyebrow, title, text) {
-  const filteredSites =
-    state.emgetisArea === "Todos"
-      ? EMGETIS_SITES
-      : EMGETIS_SITES.filter((s) => s.area === state.emgetisArea);
-
-  return `
-    <div class="project__subintro">
-      <span class="project__subintro-eyebrow">${eyebrow}</span>
-      <h3 class="project__subintro-title">${title}</h3>
-      <p class="project__subintro-text">${text}</p>
-      ${renderEmgetisSubfilters()}
-    </div>
-    <div class="project__grid">
-      ${filteredSites.map((s, idx) => projectCard(s, idx, "ACESSAR PORTAL")).join("")}
-    </div>
-  `;
-}
-
 function renderProjects() {
-  if (!grid || !subsection) return;
+  if (!grid) return;
 
-  const copy = filterCopy[state.filter] || filterCopy.featured;
+  const list = getListByFilter(activeFilter);
+  grid.innerHTML = list.map(projectCard).join("");
+
+  const copy = filterCopy[activeFilter] || filterCopy.featured;
   if (introSub) introSub.textContent = copy.sub;
   if (introTitle) introTitle.textContent = copy.title;
   if (introText) introText.textContent = copy.text;
 
   filterButtons.forEach((btn) => {
     const key = btn.getAttribute("data-filter");
-    const isActive = key === state.filter;
+    const isActive = key === activeFilter;
     btn.classList.toggle("project__filter--active", isActive);
     btn.setAttribute("aria-pressed", String(isActive));
   });
 
-  if (state.filter === "featured") {
-    grid.innerHTML = mainFeatured
-      .map((p, idx) => projectCard(p, idx))
-      .join("");
-    subsection.hidden = false;
-    subsection.innerHTML = `
-      <div class="project__subintro">
-        <span class="project__subintro-eyebrow">// DESTAQUES EMGETIS</span>
-        <h3 class="project__subintro-title">Destaques do Governo de Sergipe</h3>
-        <p class="project__subintro-text">
-          Três projetos de grande impacto desenvolvidos e mantidos pela EMGETIS — incluindo o Gol da Gente e dois dos maiores órgãos do Estado.
-        </p>
-      </div>
-      <div class="project__grid">
-        ${emgetisFeatured
-          .map((s, idx) => projectCard(s, idx, "ACESSAR PORTAL"))
-          .join("")}
-      </div>
-    `;
-    if (moreBtn && moreBtnText) {
-      moreBtn.setAttribute("data-action", "show-emgetis");
-      moreBtnText.textContent = `VER TODOS OS ${EMGETIS_SITES.length} PORTAIS EMGETIS`;
-    }
-    return;
-  }
-
-  if (state.filter === "emgetis") {
-    grid.innerHTML = emgetisFeatured
-      .map((s, idx) => projectCard(s, idx, "ACESSAR PORTAL"))
-      .join("");
-    subsection.hidden = false;
-    subsection.innerHTML = renderEmgetisCatalogBlock(
-      "// CATÁLOGO COMPLETO .SE.GOV.BR",
-      "Todos os Portais EMGETIS",
-      "Explore os 41 sistemas e portais oficiais filtrando por área de atuação do Estado."
-    );
-    if (moreBtn && moreBtnText) {
-      moreBtn.setAttribute("data-action", "show-featured");
-      moreBtnText.textContent = "VOLTAR AOS DESTAQUES";
-    }
-    return;
-  }
-
-  if (state.filter === "all") {
-    grid.innerHTML = projects.map((p, idx) => projectCard(p, idx)).join("");
-    subsection.hidden = false;
-    subsection.innerHTML = renderEmgetisCatalogBlock(
-      "// EMGETIS • GOVERNO DE SERGIPE",
-      "Portais Oficiais Desenvolvidos na EMGETIS",
-      "Catálogo dos 41 portais estaduais sob o domínio .se.gov.br e o programa Gol da Gente."
-    );
-    if (moreBtn && moreBtnText) {
-      moreBtn.setAttribute("data-action", "show-featured");
-      moreBtnText.textContent = "VOLTAR AOS DESTAQUES";
-    }
-    return;
-  }
-
-  // Front-End, Full Stack ou Mobile
-  subsection.hidden = true;
-  subsection.innerHTML = "";
-
-  const list =
-    state.filter === "full-stack"
-      ? [
-          ...projects.filter((p) => p.category === "full-stack"),
-          ...emgetisFeatured,
-        ]
-      : projects.filter((p) => p.category === state.filter);
-
-  grid.innerHTML = list
-    .map((p, idx) => projectCard(p, idx, p.id ? "ACESSAR PORTAL" : "VER PROJETO"))
-    .join("");
-
   if (moreBtn && moreBtnText) {
-    moreBtn.setAttribute("data-action", "show-featured");
-    moreBtnText.textContent = "VOLTAR AOS DESTAQUES";
+    if (activeFilter === "featured") {
+      moreBtn.setAttribute("data-action", "show-all");
+      moreBtnText.textContent = `VER TODOS OS PROJETOS (${getListByFilter("all").length})`;
+    } else {
+      moreBtn.setAttribute("data-action", "show-featured");
+      moreBtnText.textContent = "VOLTAR AOS DESTAQUES";
+    }
   }
 }
 
@@ -447,33 +361,15 @@ function scrollToProjects() {
 
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
-    const nextFilter = btn.getAttribute("data-filter") || "featured";
-    state.filter = nextFilter;
-    if (nextFilter === "emgetis" || nextFilter === "all") {
-      state.emgetisArea = "Todos";
-    }
+    activeFilter = btn.getAttribute("data-filter") || "featured";
     renderProjects();
   });
 });
 
-if (subsection) {
-  subsection.addEventListener("click", (event) => {
-    const areaBtn = event.target.closest("[data-emgetis-area]");
-    if (!areaBtn) return;
-    state.emgetisArea = areaBtn.getAttribute("data-emgetis-area") || "Todos";
-    renderProjects();
-  });
-}
-
 if (moreBtn) {
   moreBtn.addEventListener("click", () => {
     const action = moreBtn.getAttribute("data-action");
-    if (action === "show-emgetis") {
-      state.filter = "emgetis";
-      state.emgetisArea = "Todos";
-    } else {
-      state.filter = "featured";
-    }
+    activeFilter = action === "show-all" ? "all" : "featured";
     renderProjects();
     scrollToProjects();
   });

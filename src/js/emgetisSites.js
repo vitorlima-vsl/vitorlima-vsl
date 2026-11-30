@@ -1,15 +1,6 @@
 // Catálogo de sistemas e portais oficiais da EMGETIS (Governo de Sergipe)
 // Fonte de dados e identidades visuais em CSS/SVG baseadas no projeto Transparencias.
 
-export const EMGETIS_CATEGORIES = [
-  "Todos",
-  "Saúde & Social",
-  "Segurança & Justiça",
-  "Gestão, Infra & Regulação",
-  "Ciência, Educação & Cultura",
-  "Desenvolvimento & Agro",
-];
-
 export const EMGETIS_SITES = [
   {
     id: "gol-da-gente",
@@ -34,6 +25,33 @@ export const EMGETIS_SITES = [
       },
     ],
     emgetisFeatured: true,
+    includeInFullStack: true,
+  },
+  {
+    id: "expresso-3",
+    type: "EMGETIS • E-MAIL",
+    category: "full-stack",
+    area: "Gestão, Infra & Regulação",
+    icon: "fa-envelope-open-text",
+    title: "Expresso 3",
+    desc: "Nova geração do sistema corporativo de e-mail e comunicação oficial da EMGETIS para órgãos e servidores do Governo de Sergipe.",
+    tags: ["FULL STACK", "E-MAIL", "CORPORATIVO"],
+    link: "https://emgetis.se.gov.br/expresso-livre/",
+    emgetisFeatured: true,
+    includeInFullStack: true,
+  },
+  {
+    id: "keycloak",
+    type: "EMGETIS • IDENTIDADE",
+    category: "full-stack",
+    area: "Gestão, Infra & Regulação",
+    icon: "fa-key",
+    title: "Keycloak — SSO Estadual",
+    desc: "Plataforma de gerenciamento de identidade, autenticação única (SSO) e controle de acesso integrada aos sistemas corporativos da EMGETIS.",
+    tags: ["KEYCLOAK", "SSO", "SEGURANÇA"],
+    internal: true,
+    emgetisFeatured: true,
+    includeInFullStack: true,
   },
   {
     id: "ses",
@@ -46,6 +64,19 @@ export const EMGETIS_SITES = [
     tags: ["1.8M+ ACESSOS", "100% SUS", "SAÚDE"],
     link: "https://saude.se.gov.br/",
     emgetisFeatured: true,
+    includeInFullStack: true,
+  },
+  {
+    id: "ldap",
+    type: "EMGETIS • DIRETÓRIO",
+    category: "full-stack",
+    area: "Gestão, Infra & Regulação",
+    icon: "fa-network-wired",
+    title: "LDAP — Diretório Corporativo",
+    desc: "Serviço de diretório e integração de usuários, grupos e autenticação centralizada para a infraestrutura e aplicações do Estado.",
+    tags: ["LDAP", "INFRA", "AUTENTICAÇÃO"],
+    internal: true,
+    includeInFullStack: true,
   },
   {
     id: "policia-civil",
@@ -57,7 +88,6 @@ export const EMGETIS_SITES = [
     desc: "Portal oficial da Polícia Civil do Estado de Sergipe (SSP/SE) — Delegacia Virtual 24h, Disque-Denúncia 181 e 9.400+ publicações.",
     tags: ["DELEGACIA 24H", "DISQUE 181", "SSP/SE"],
     link: "https://policiacivil.se.gov.br/",
-    emgetisFeatured: true,
   },
   {
     id: "edoc-sergipe",
@@ -529,6 +559,62 @@ export function renderEmgetisBanner(id) {
               </div>
               <div class="eb__sub" style="margin-top:4px;font-size:8px;letter-spacing:0.1em;text-transform:uppercase;color:#fde68a;">SEEL · GOVERNO DE SERGIPE</div>
             </div>
+          </div>
+          ${TRICOLOR}
+        </div>`;
+
+    case "expresso-3":
+      return `
+        <div class="eb eb--expresso-3">
+          <div class="eb__glow" style="background:radial-gradient(circle at 22% 50%,rgba(56,189,248,0.22),transparent 65%);"></div>
+          <div class="eb__box eb__box--glass" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="32" height="32">
+              <rect x="6" y="11" width="36" height="26" rx="4" fill="none" stroke="#ffffff" stroke-width="2.8"/>
+              <path d="M8 14 L24 26 L40 14" fill="none" stroke="#ffb400" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="eb__body">
+            <span class="eb__pill eb__pill--sky">CORREIO CORPORATIVO</span>
+            <div class="eb__title">EXPRESSO <span class="eb__accent-gold">3</span></div>
+            <div class="eb__sub">Sistema de E-mail · EMGETIS</div>
+          </div>
+          ${TRICOLOR}
+        </div>`;
+
+    case "keycloak":
+      return `
+        <div class="eb eb--keycloak">
+          <div class="eb__glow" style="background:radial-gradient(circle at 24% 50%,rgba(56,189,248,0.22),transparent 65%);"></div>
+          <svg viewBox="0 0 64 64" width="54" height="54" class="eb__svg" aria-hidden="true">
+            <polygon points="32,4 58,18 58,46 32,60 6,46 6,18" fill="#0f294a" stroke="#38bdf8" stroke-width="2.5"/>
+            <circle cx="27" cy="28" r="8" fill="none" stroke="#ffb400" stroke-width="3.2"/>
+            <path d="M33 34 L45 46 M41 42 L46 37 M37 38 L42 33" fill="none" stroke="#ffb400" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+          <div class="eb__body">
+            <span class="eb__pill eb__pill--sky">IAM · SINGLE SIGN-ON</span>
+            <div class="eb__title">KEYCLOAK</div>
+            <div class="eb__sub">Identidade &amp; Acesso · EMGETIS</div>
+          </div>
+          ${TRICOLOR}
+        </div>`;
+
+    case "ldap":
+      return `
+        <div class="eb eb--ldap">
+          <div class="eb__glow" style="background:radial-gradient(circle at 24% 50%,rgba(123,181,44,0.2),transparent 65%);"></div>
+          <div class="eb__box eb__box--emerald" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="32" height="32">
+              <rect x="18" y="6" width="12" height="9" rx="2" fill="#ffb400"/>
+              <rect x="6" y="32" width="11" height="9" rx="2" fill="#38bdf8"/>
+              <rect x="19" y="32" width="11" height="9" rx="2" fill="#7bb52c"/>
+              <rect x="32" y="32" width="11" height="9" rx="2" fill="#38bdf8"/>
+              <path d="M24 15 V24 M11 24 H37 M11 24 V32 M24 24 V32 M37 24 V32" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="eb__body">
+            <span class="eb__pill eb__pill--emerald">DIRETÓRIO CORPORATIVO</span>
+            <div class="eb__title">LDAP</div>
+            <div class="eb__sub">Autenticação &amp; Usuários · EMGETIS</div>
           </div>
           ${TRICOLOR}
         </div>`;
