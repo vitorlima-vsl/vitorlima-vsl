@@ -90,7 +90,7 @@ const projects = [
     desc: "Estudo 100% Front-End reimaginando o portal institucional e de transparência da EMGETIS.",
     tags: ["REACT", "TAILWIND", "VITE"],
     img: "img/emgetis.png",
-    link: "https://margarida-transparencia-gov.vercel.app/",
+    link: "https://emgetis-gov.vercel.app/",
     featured: true,
   },
   {
