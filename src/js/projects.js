@@ -1,9 +1,10 @@
+import { IS_EN } from "./i18n.js";
 import { EMGETIS_SITES, renderEmgetisBanner } from "./emgetisSites.js";
 
 // Projetos principais do portfólio.
 // Ordem: 1-3 destaques originais, 4-6 Portal da Prefeitura, Transparência e Catálogo Cultural (Mapa Cultural),
 // seguidos pelos novos projetos em destaque e demais itens do portfólio.
-const projects = [
+const projectsPt = [
   {
     type: "PORTAL",
     category: "full-stack",
@@ -168,6 +169,76 @@ const projects = [
   },
 ];
 
+const projectsEnOverrides = [
+  {
+    type: "PORTAL",
+    title: "Applications Portal",
+    desc: "Institutional portal showcasing the applications built and the DITIN engineering team.",
+  },
+  {
+    type: "MOBILE",
+    desc: "Mobile app for personal trainers — student management, workouts, assessments, and progress tracking.",
+  },
+  {
+    type: "WEBSITE",
+    desc: "Employment and courses platform for the City of São Cristóvão — front-end and concept 100% created by me.",
+  },
+  {
+    type: "PORTAL",
+    title: "City Hall Portal",
+    desc: "Official portal of the Municipality of São Cristóvão.",
+  },
+  {
+    type: "WEB APP",
+    title: "Transparency Portal",
+    desc: "Municipal public expenditure transparency and financial oversight system.",
+  },
+  {
+    type: "WEB APP",
+    title: "Cultural Catalog",
+    desc: "Mapa Cultural — platform to catalog cultural projects participating in public calls and events in São Cristóvão.",
+  },
+  {
+    type: "REDESIGN",
+    title: "EMGETIS (Reimagination)",
+    desc: "100% Front-End study reimagining the institutional and transparency portal of EMGETIS.",
+  },
+  {
+    type: "INSTITUTIONAL • IN DEV",
+    title: "UFS Foundation (FUFS)",
+    desc: "Institutional website for the Federal University of Sergipe Foundation (in development) focused on governance, resolutions, and transparency.",
+  },
+  {
+    type: "WEB APP",
+    desc: "Online store in progress, built in partnership with Anthony Aragão.",
+  },
+  {
+    type: "SOCIAL PROGRAM",
+    desc: "Charitable social assistance platform developed at DITIN to support families in need.",
+  },
+  {
+    type: "WEB APP",
+    title: "Dynamic Forms",
+    desc: "Reactive interface integrated with a forms API to automate dynamic registration forms.",
+  },
+  {
+    type: "FULL STACK",
+    desc: "100% solo back-end and front-end project — database design and Laravel study.",
+  },
+  {
+    type: "DASHBOARD",
+    desc: "Reusable starter template for projects requiring tables, forms, and charts.",
+  },
+  {
+    type: "PORTFOLIO",
+    desc: "My personal portfolio showcasing my projects, career journey, and skills.",
+  },
+];
+
+const projects = IS_EN
+  ? projectsPt.map((p, idx) => ({ ...p, ...(projectsEnOverrides[idx] || {}) }))
+  : projectsPt;
+
 // Destaques gerais: 10 principais + Gol da Gente, Expresso 3, Keycloak e SES (Saúde)
 const emgetisFeaturedOrder = ["gol-da-gente", "expresso-3", "keycloak", "ses"];
 const emgetisFeatured = emgetisFeaturedOrder
@@ -177,38 +248,71 @@ const emgetisFeatured = emgetisFeaturedOrder
 const featuredList = [...projects.filter((p) => p.featured), ...emgetisFeatured];
 const fullStackEmgetis = EMGETIS_SITES.filter((s) => s.includeInFullStack);
 
-const filterCopy = {
-  featured: {
-    sub: "// MEU TRABALHO",
-    title: "Projetos em Destaque",
-    text: "Uma seleção dos projetos em que tive participação mais ativa nas escolhas e implementações.",
-  },
-  "front-end": {
-    sub: "// FRONT-END & UI",
-    title: "Projetos Front-End",
-    text: "Interfaces, landing pages, reimaginações visuais e sistemas focados em experiência do usuário.",
-  },
-  "full-stack": {
-    sub: "// FULL STACK",
-    title: "Projetos Full Stack",
-    text: "Aplicações completas integrando front-end, back-end, APIs, autenticação e banco de dados.",
-  },
-  mobile: {
-    sub: "// MOBILE",
-    title: "Projetos Mobile",
-    text: "Aplicativos multiplataforma com React Native e foco em experiência nativa.",
-  },
-  emgetis: {
-    sub: "// EMGETIS • GOVERNO DE SERGIPE",
-    title: "Projetos EMGETIS",
-    text: "Sistemas corporativos (Expresso 3, Keycloak, LDAP), Gol da Gente e portais oficiais do Estado de Sergipe.",
-  },
-  all: {
-    sub: "// PORTFÓLIO COMPLETO",
-    title: "Todos os Projetos",
-    text: "Todos os projetos nos quais participei — individuais, em equipe e portais estaduais da EMGETIS.",
-  },
-};
+const filterCopy = IS_EN
+  ? {
+      featured: {
+        sub: "// MY WORK",
+        title: "Featured Projects",
+        text: "A curated selection of projects where I played an active role in architecture, design, and implementation.",
+      },
+      "front-end": {
+        sub: "// FRONT-END & UI",
+        title: "Front-End Projects",
+        text: "Interfaces, landing pages, visual redesigns, and user-focused web applications.",
+      },
+      "full-stack": {
+        sub: "// FULL STACK",
+        title: "Full Stack Projects",
+        text: "End-to-end applications combining front-end, back-end, APIs, authentication, and databases.",
+      },
+      mobile: {
+        sub: "// MOBILE",
+        title: "Mobile Projects",
+        text: "Cross-platform mobile applications with React Native and a native-first experience.",
+      },
+      emgetis: {
+        sub: "// EMGETIS • GOVERNMENT OF SERGIPE",
+        title: "EMGETIS Projects",
+        text: "Enterprise systems (Expresso 3, Keycloak, LDAP), Gol da Gente, and official State of Sergipe portals.",
+      },
+      all: {
+        sub: "// FULL PORTFOLIO",
+        title: "All Projects",
+        text: "Every project I have contributed to — solo work, team systems, and EMGETIS state portals.",
+      },
+    }
+  : {
+      featured: {
+        sub: "// MEU TRABALHO",
+        title: "Projetos em Destaque",
+        text: "Uma seleção dos projetos em que tive participação mais ativa nas escolhas e implementações.",
+      },
+      "front-end": {
+        sub: "// FRONT-END & UI",
+        title: "Projetos Front-End",
+        text: "Interfaces, landing pages, reimaginações visuais e sistemas focados em experiência do usuário.",
+      },
+      "full-stack": {
+        sub: "// FULL STACK",
+        title: "Projetos Full Stack",
+        text: "Aplicações completas integrando front-end, back-end, APIs, autenticação e banco de dados.",
+      },
+      mobile: {
+        sub: "// MOBILE",
+        title: "Projetos Mobile",
+        text: "Aplicativos multiplataforma com React Native e foco em experiência nativa.",
+      },
+      emgetis: {
+        sub: "// EMGETIS • GOVERNO DE SERGIPE",
+        title: "Projetos EMGETIS",
+        text: "Sistemas corporativos (Expresso 3, Keycloak, LDAP), Gol da Gente e portais oficiais do Estado de Sergipe.",
+      },
+      all: {
+        sub: "// PORTFÓLIO COMPLETO",
+        title: "Todos os Projetos",
+        text: "Todos os projetos nos quais participei — individuais, em equipe e portais estaduais da EMGETIS.",
+      },
+    };
 
 function projectCard(p, index) {
   const num = String(index + 1).padStart(2, "0");
@@ -216,14 +320,23 @@ function projectCard(p, index) {
 
   let actions = "";
   if (p.internal) {
+    const internalText = IS_EN
+      ? "INTERNAL SYSTEM • EMGETIS"
+      : "SISTEMA INTERNO • EMGETIS";
     actions = `
       <span class="project__internal">
         <i class="fa-solid fa-lock" aria-hidden="true"></i>
-        SISTEMA INTERNO • EMGETIS
+        ${internalText}
       </span>
     `;
   } else {
-    const defaultLabel = p.id ? "ACESSAR PORTAL" : "VER PROJETO";
+    const defaultLabel = p.id
+      ? IS_EN
+        ? "OPEN PORTAL"
+        : "ACESSAR PORTAL"
+      : IS_EN
+        ? "VIEW PROJECT"
+        : "VER PROJETO";
     const links = p.links ?? [
       { label: defaultLabel, url: p.link, icon: "fa-solid fa-play" },
     ];
@@ -293,14 +406,23 @@ const INITIAL_LIMIT = 3;
 let activeFilter = "featured";
 let expanded = false;
 
-const expandLabels = {
-  featured: "MOSTRAR TODOS OS DESTAQUES",
-  "front-end": "MOSTRAR TODOS FRONT-END",
-  "full-stack": "MOSTRAR TODOS FULL STACK",
-  mobile: "MOSTRAR TODOS MOBILE",
-  emgetis: "MOSTRAR TODOS EMGETIS",
-  all: "VER TODOS OS PROJETOS",
-};
+const expandLabels = IS_EN
+  ? {
+      featured: "SHOW ALL FEATURED",
+      "front-end": "SHOW ALL FRONT-END",
+      "full-stack": "SHOW ALL FULL STACK",
+      mobile: "SHOW ALL MOBILE",
+      emgetis: "SHOW ALL EMGETIS",
+      all: "VIEW ALL PROJECTS",
+    }
+  : {
+      featured: "MOSTRAR TODOS OS DESTAQUES",
+      "front-end": "MOSTRAR TODOS FRONT-END",
+      "full-stack": "MOSTRAR TODOS FULL STACK",
+      mobile: "MOSTRAR TODOS MOBILE",
+      emgetis: "MOSTRAR TODOS EMGETIS",
+      all: "VER TODOS OS PROJETOS",
+    };
 
 function getListByFilter(filter) {
   switch (filter) {
@@ -364,10 +486,11 @@ function renderProjects() {
     if (hasMore) {
       if (expanded) {
         moreBtn.setAttribute("data-action", "collapse");
-        moreBtnText.textContent = "MOSTRAR MENOS";
+        moreBtnText.textContent = IS_EN ? "SHOW LESS" : "MOSTRAR MENOS";
       } else {
         moreBtn.setAttribute("data-action", "expand");
-        const label = expandLabels[activeFilter] || "MOSTRAR TODOS";
+        const label =
+          expandLabels[activeFilter] || (IS_EN ? "SHOW ALL" : "MOSTRAR TODOS");
         moreBtnText.textContent = `${label} (${fullList.length})`;
       }
     }

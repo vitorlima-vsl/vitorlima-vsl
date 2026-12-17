@@ -1,7 +1,9 @@
+import { IS_EN } from "./i18n.js";
+
 // Catálogo de sistemas e portais oficiais da EMGETIS (Governo de Sergipe)
 // Fonte de dados e identidades visuais em CSS/SVG baseadas no projeto Transparencias.
 
-export const EMGETIS_SITES = [
+const EMGETIS_SITES_PT = [
   {
     id: "gol-da-gente",
     type: "MÓVEL • EMGETIS",
@@ -507,6 +509,250 @@ export const EMGETIS_SITES = [
     link: "https://sergipetec.org.br",
   },
 ];
+
+const EMGETIS_EN = {
+  "gol-da-gente": {
+    type: "MOBILE • EMGETIS",
+    desc: "Official State Government of Sergipe app and platform allowing citizens to exchange tax receipts for QR Code stadium tickets, integrated with Gov.br.",
+    tags: ["MOBILE", "GOV.BR", "WEB & APP"],
+  },
+  "expresso-3": {
+    type: "EMGETIS • E-MAIL",
+    desc: "Next-generation corporate e-mail and official communication platform by EMGETIS for agencies and civil servants of the State of Sergipe.",
+    tags: ["FULL STACK", "E-MAIL", "ENTERPRISE"],
+  },
+  keycloak: {
+    type: "EMGETIS • IDENTITY",
+    title: "Keycloak — State SSO",
+    desc: "Identity management, Single Sign-On (SSO), and access control platform integrated across EMGETIS enterprise systems.",
+    tags: ["KEYCLOAK", "SSO", "SECURITY"],
+  },
+  ses: {
+    type: "HEALTHCARE • SERGIPE",
+    title: "SES — State Health Dept.",
+    desc: "Official portal of the State Health Department of Sergipe — 1.8M+ views, 14,000+ publications, and SUS-integrated public services.",
+    tags: ["1.8M+ VIEWS", "100% SUS", "HEALTHCARE"],
+  },
+  ldap: {
+    type: "EMGETIS • DIRECTORY",
+    title: "LDAP — Corporate Directory",
+    desc: "Directory service and centralized user, group, and authentication integration for the infrastructure and applications of the State of Sergipe.",
+    tags: ["LDAP", "INFRA", "AUTH"],
+  },
+  "policia-civil": {
+    type: "SAFETY • SSP/SE",
+    title: "Civil Police of Sergipe",
+    desc: "Official portal of the Civil Police of Sergipe (SSP/SE) — 24/7 Virtual Police Station, 181 Tip Line, and 9,400+ publications.",
+    tags: ["24/7 STATION", "181 HOTLINE", "SSP/SE"],
+  },
+  "edoc-sergipe": {
+    type: "DIGITAL GOV",
+    desc: "Official electronic document and workflow management portal — 2.5M+ records and 35,000+ civil servants running 100% paperless.",
+    tags: ["2.5M+ RECORDS", "35K USERS", "PAPERLESS"],
+  },
+  "portal-contribuinte": {
+    type: "FINANCE • TAX",
+    title: "Taxpayer Portal",
+    desc: "State tax services and taxpayer support portal — 24/7 tax certificates and 800K+ visits.",
+    tags: ["800K+ VISITS", "24/7 CERTS", "TAX"],
+  },
+  pge: {
+    type: "STATE ATTORNEY",
+    desc: "Official portal of the Office of the Attorney General of Sergipe — 6,200+ legal opinions and 3,800+ publications.",
+    tags: ["LEGAL", "6.2K OPINIONS", "PGE"],
+  },
+  cbm: {
+    type: "FIRE DEPT • SE",
+    title: "CBM — Fire Dept. SE",
+    desc: "Military Fire Department of the State of Sergipe — 24/7 readiness, 193 emergency line, and 4,200+ publications.",
+    tags: ["193 EMERGENCY", "24/7", "CBMSE"],
+  },
+  "cbm-transparencia": {
+    type: "TRANSPARENCY • CBM",
+    title: "CBM Transparency",
+    desc: "Transparency Portal of the Military Fire Department — 6,800+ public records and continuous updates.",
+    tags: ["FOIA", "6.8K FILES", "TRANSPARENCY"],
+  },
+  acadepol: {
+    type: "POLICE ACADEMY",
+    desc: "Civil Police Academy of Sergipe — 120+ courses and 4,500+ officers trained on a 100% digital platform.",
+    tags: ["120+ COURSES", "4.5K OFFICERS", "DIGITAL"],
+  },
+  adema: {
+    type: "ENVIRONMENT",
+    desc: "State Environmental Administration — 15,000+ environmental permits across all 75 municipalities of Sergipe.",
+    tags: ["15K+ PERMITS", "75 CITIES", "ENVIRONMENT"],
+  },
+  agrese: {
+    type: "REGULATION • SE",
+    desc: "Public Services Regulatory Agency of Sergipe — 5 technical chambers and 850+ published resolutions.",
+    tags: ["REGULATION", "850+ RULES", "TRANSPARENT"],
+  },
+  "bolsa-atleta": {
+    type: "SPORTS • SE",
+    desc: "State Sports Incentive Program — 250+ athletes supported across 30+ sports disciplines.",
+    tags: ["250+ ATHLETES", "30+ SPORTS", "SPORTS"],
+  },
+  cehop: {
+    type: "PUBLIC WORKS",
+    desc: "State Housing and Public Works Company of Sergipe — 900+ projects and 2,400+ public tenders across 75 municipalities.",
+    tags: ["900+ WORKS", "2.4K TENDERS", "INFRA"],
+  },
+  cides: {
+    type: "HEALTH BI • SUS",
+    desc: "Strategic Health Information and Decision Center — 80+ real-time BI dashboards serving all 75 municipalities.",
+    tags: ["80+ BI PANELS", "REAL-TIME", "SUS"],
+  },
+  coderse: {
+    type: "WATER RESOURCES",
+    desc: "Regional Development Company of Sergipe — 6 irrigation perimeters and 1,200+ water wells.",
+    tags: ["1.2K+ WELLS", "6 PERIMETERS", "REGIONAL"],
+  },
+  "defesa-civil": {
+    type: "CIVIL DEFENSE",
+    title: "Civil Defense SE",
+    desc: "State Civil Protection and Defense Superintendence — 24/7 monitoring and 199 SMS alerts across 75 municipalities.",
+    tags: ["199 ALERTS", "24/7", "75 CITIES"],
+  },
+  der: {
+    type: "HIGHWAYS • SE",
+    desc: "State Highway Infrastructure Department of Sergipe — 5,400 km road network and 3,500+ publications.",
+    tags: ["5,400KM ROADS", "INFRASTRUCTURE", "HIGHWAYS"],
+  },
+  desenvolvese: {
+    type: "ECONOMY • SE",
+    desc: "Sergipe Economic Development Agency — 180+ investments and 1,400+ digital publications.",
+    tags: ["180+ PROJECTS", "ECONOMY", "DIGITAL"],
+  },
+  emdagro: {
+    type: "AGRICULTURE • SE",
+    desc: "Agricultural Development Company of Sergipe — 75 local offices and 4,100+ publications.",
+    tags: ["75 OFFICES", "SANITATION", "AGRO"],
+  },
+  emgetis: {
+    type: "TECHNOLOGY • IT",
+    title: "EMGETIS (Official)",
+    desc: "Official portal of the Sergipe State Information Technology Company — 40+ government portals and 99.9% network SLA.",
+    tags: ["40+ PORTALS", "99.9% SLA", "IT"],
+  },
+  fapitec: {
+    type: "RESEARCH • R&D",
+    desc: "Research and Technological Innovation Support Foundation of Sergipe — 600+ R&D grants and 150+ calls.",
+    tags: ["600+ GRANTS", "150+ CALLS", "R&D"],
+  },
+  fhs: {
+    type: "HOSPITAL NETWORK",
+    desc: "State Hospital Health Foundation of Sergipe — 14+ hospital units and 8,500+ public records.",
+    tags: ["14+ UNITS", "100% SUS", "HOSPITALS"],
+  },
+  funesa: {
+    type: "HEALTH EDUCATION",
+    desc: "State Health Foundation of Sergipe — 12,000+ trained professionals and 2,900+ publications.",
+    tags: ["12K TRAINED", "100% SUS", "HEALTH"],
+  },
+  "funesa-transparencia": {
+    type: "TRANSPARENCY • SUS",
+    title: "FUNESA Transparency",
+    desc: "Transparency Portal of the State Health Foundation — 5,400+ files and active public accountability.",
+    tags: ["5.4K FILES", "FOIA", "TRANSPARENCY"],
+  },
+  hpm: {
+    type: "MILITARY HEALTH",
+    desc: "Military Police Hospital of the State of Sergipe — 20+ medical clinics and 24/7 care.",
+    tags: ["20+ CLINICS", "24/7", "PMSE"],
+  },
+  "icms-social": {
+    type: "MUNICIPAL POLICY",
+    desc: "Sergipe ICMS Social transfer and indicators program — tracking all 75 municipalities across 3 social pillars.",
+    tags: ["75 CITIES", "3 PILLARS", "TRANSPARENT"],
+  },
+  itps: {
+    type: "METROLOGY • LABS",
+    desc: "Technological and Research Institute of Sergipe — 12 laboratories and 45,000+ Inmetro reports.",
+    tags: ["12 LABS", "45K+ REPORTS", "INMETRO"],
+  },
+  observatorio: {
+    type: "DATA • STATISTICS",
+    title: "Sergipe Observatory",
+    desc: "State studies, research, and statistics — 75 municipal profiles, open data, and 900+ published reports.",
+    tags: ["OPEN DATA", "900+ STUDIES", "BI"],
+  },
+  "olimpiada-ambiental": {
+    type: "ENVIRONMENTAL ED.",
+    title: "Environmental Olympiad",
+    desc: "State Environmental Olympiad of Sergipe — 300+ participating schools across 12+ editions.",
+    tags: ["300+ SCHOOLS", "12+ EDITIONS", "SUSTAINABILITY"],
+  },
+  pnab: {
+    type: "CULTURE • SERGIPE",
+    desc: "Aldir Blanc National Cultural Funding Policy in Sergipe — 1,500+ cultural agents across 75 municipalities.",
+    tags: ["1.5K+ AGENTS", "FUNDING", "CULTURE"],
+  },
+  "policia-cientifica": {
+    type: "FORENSICS • SE",
+    title: "Forensic Police",
+    desc: "General Forensics Coordination of Sergipe — 4 specialized institutes and 24/7 forensic duty.",
+    tags: ["4 INSTITUTES", "24/7 FORENSICS", "SSP/SE"],
+  },
+  procon: {
+    type: "CONSUMER RIGHTS",
+    desc: "State Consumer Protection Coordination — 95% resolution rate and free public assistance.",
+    tags: ["95% RESOLVED", "FREE", "PROCON"],
+  },
+  pronese: {
+    type: "RURAL DEV.",
+    desc: "Sustainable Development Company of Sergipe — 400+ communities and 1,900+ rural projects.",
+    tags: ["400+ COMMUNITIES", "1.9K PROJECTS", "RURAL"],
+  },
+  renascer: {
+    type: "YOUTH WELFARE",
+    title: "Renascer Foundation",
+    desc: "Socio-educational support services of Sergipe — 6 operational units and 2,100+ institutional publications.",
+    tags: ["CITIZENSHIP", "6 UNITS", "SOCIAL"],
+  },
+  seasic: {
+    type: "SOCIAL ASSISTANCE",
+    desc: "State Secretariat of Social Assistance, Inclusion, and Citizenship — 75 CRAS/CREAS centers and 4,600+ publications.",
+    tags: ["75 CENTERS", "INCLUSION", "SOCIAL"],
+  },
+  seagri: {
+    type: "AGRICULTURE • SE",
+    desc: "State Secretariat of Agriculture, Agrarian Development, and Fisheries — rural support across 75 municipalities.",
+    tags: ["75 CITIES", "RURAL SUPPORT", "AGRO"],
+  },
+  sedetec: {
+    type: "ECONOMIC DEV.",
+    desc: "State Secretariat of Economic Development, Science, and Technology — 5 industrial districts and 3,400+ publications.",
+    tags: ["5 DISTRICTS", "INNOVATION", "R&D"],
+  },
+  sejuc: {
+    type: "JUSTICE • RIGHTS",
+    desc: "State Secretariat of Justice and Consumer Defense — 24/7 online scheduling and 3,700+ publications.",
+    tags: ["24/7 BOOKING", "ONLINE", "JUSTICE"],
+  },
+  serese: {
+    type: "BRASÍLIA OFFICE",
+    desc: "Special Secretariat representing the State of Sergipe in Brasília — institutional DF/SE coordination.",
+    tags: ["DF / SE", "COORDINATION", "INSTITUTIONAL"],
+  },
+  sergipeprevidencia: {
+    type: "STATE PENSION",
+    desc: "Social Security Institute for Civil Servants of Sergipe — 36,000+ insured members served digitally.",
+    tags: ["36K+ INSURED", "100% DIGITAL", "PENSION"],
+  },
+  sergipetec: {
+    type: "TECH PARK",
+    desc: "Sergipe Technology Park — 50+ companies and laboratories driving science, technology, and innovation.",
+    tags: ["50+ COMPANIES", "INNOVATION", "TECH"],
+  },
+};
+
+export const EMGETIS_SITES = IS_EN
+  ? EMGETIS_SITES_PT.map((site) => ({
+      ...site,
+      ...(EMGETIS_EN[site.id] || {}),
+    }))
+  : EMGETIS_SITES_PT;
 
 const TRICOLOR = `
   <div class="eb__tricolor" aria-hidden="true">

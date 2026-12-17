@@ -1,3 +1,5 @@
+import { IS_EN } from "./i18n.js";
+
 const header = document.querySelector(".header");
 const toggle = document.querySelector(".header__toggle");
 const nav = document.querySelector("#header-nav");
@@ -8,7 +10,16 @@ if (header && toggle && nav) {
   const setMenuOpen = (open) => {
     header.classList.toggle("header--open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    toggle.setAttribute(
+      "aria-label",
+      open
+        ? IS_EN
+          ? "Close menu"
+          : "Fechar menu"
+        : IS_EN
+          ? "Open menu"
+          : "Abrir menu"
+    );
 
     if (icon) {
       icon.className = open ? "fa-solid fa-xmark" : "fa-solid fa-bars";

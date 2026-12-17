@@ -199,6 +199,9 @@ body {
   .footer__copy {
     align-items: center;
   }
+  .footer__cv-btn {
+    align-self: center;
+  }
 }
 
 /* ── 768 tablet portrait ─────────────────────────────────── */
@@ -328,6 +331,9 @@ body {
   }
   .footer__copy {
     align-items: center;
+  }
+  .footer__cv-btn {
+    align-self: center;
   }
 
   /* skills: break into two rows */

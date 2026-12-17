@@ -30,8 +30,8 @@
         </div>
         <span>VL</span>
         <div class="header__text">
-          <div>DESENVOLVEDOR</div>
-          FULL STACK
+          <div data-i18n="logo.line1">DESENVOLVEDOR</div>
+          <div data-i18n="logo.line2">FULL STACK</div>
         </div>
       </div>
       <div class="header__navResponsiv">
@@ -39,25 +39,31 @@
           class="header__toggle"
           type="button"
           aria-label="Abrir menu"
+          data-i18n-aria="header.toggle"
           aria-expanded="false"
           aria-controls="header-nav"
         >
           <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
       </div>
-      <nav class="header__nav" id="header-nav" aria-label="Navegação principal">
+      <nav
+        class="header__nav"
+        id="header-nav"
+        aria-label="Navegação principal"
+        data-i18n-aria="header.nav"
+      >
         <ul class="header__list">
           <li class="header__item">
-            <a href="#sobre">SOBRE</a>
+            <a href="#sobre" data-i18n="nav.about">SOBRE</a>
           </li>
           <li class="header__item">
-            <a href="#projetos">PROJETOS</a>
+            <a href="#projetos" data-i18n="nav.projects">PROJETOS</a>
           </li>
           <li class="header__item">
-            <a href="#experiencia">EXPERIÊNCIA</a>
+            <a href="#experiencia" data-i18n="nav.experience">EXPERIÊNCIA</a>
           </li>
           <li class="header__item">
-            <a href="#skills">HABILIDADES</a>
+            <a href="#skills" data-i18n="nav.skills">HABILIDADES</a>
           </li>
         </ul>
       </nav>
@@ -94,18 +100,21 @@
 
     <section class="home" id="inicio">
       <div class="home__text">
-        <span class="home__subtitle">PORTFÓLIO</span>
+        <span class="home__subtitle" data-i18n="home.subtitle">PORTFÓLIO</span>
         <h1 class="home__title">
           VITOR
           <span>LIMA</span>
         </h1>
         <div class="home__desc">
-          <p><span>Desenvolvedor</span> FullStack & UI/UX</p>
+          <p data-i18n-html="home.desc">
+            <span>Desenvolvedor</span> FullStack &amp; UI/UX
+          </p>
           <div class="home__icon">
             <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
           </div>
         </div>
         <a
+          id="hero-cv-btn"
           href="docs/Curriculo_Vitor_Lima.pdf"
           download="Curriculo_Vitor_Lima.pdf"
           class="home__button"
@@ -129,8 +138,10 @@
 
     <section class="about" id="sobre" aria-labelledby="sobre-titulo">
       <div class="about__intro">
-        <span class="about__sub">// SOBRE MIM</span>
-        <h2 class="about__title" id="sobre-titulo">Minha História</h2>
+        <span class="about__sub" data-i18n="about.sub">// SOBRE MIM</span>
+        <h2 class="about__title" id="sobre-titulo" data-i18n="about.title">
+          Minha História
+        </h2>
       </div>
 
       <div class="about__layout">
@@ -138,14 +149,14 @@
           <div class="about__story-header">
             <span class="about__badge">
               <i class="fa-solid fa-terminal" aria-hidden="true"></i>
-              DEV FULL STACK &amp; UI/UX
+              <span data-i18n="about.badge">DEV FULL STACK &amp; UI/UX</span>
             </span>
             <div class="about__icon" aria-hidden="true">
               <i class="fa-solid fa-code"></i>
             </div>
           </div>
 
-          <p class="about__lead">
+          <p class="about__lead" data-i18n-html="about.lead">
             Oi, me chamo <strong>Vitor</strong>! Programo desde os
             <strong>12 anos</strong> e atuo com desenvolvimento web desde
             <strong>2021</strong>. Desde <strong>2022</strong> coloco projetos
@@ -154,7 +165,7 @@
             mercado formal pela <strong>DITIN</strong>.
           </p>
 
-          <p class="about__note">
+          <p class="about__note" data-i18n="about.note">
             Trabalho bem em equipe, prezo por comunicação clara e busco
             aprendizado contínuo para evoluir minhas entregas — transitando com
             facilidade entre front-end, back-end, mobile e produto.
@@ -165,11 +176,16 @@
               <i class="fa-solid fa-graduation-cap"></i>
             </div>
             <div class="about__education-info">
-              <span class="about__education-label">FORMAÇÃO • 2022 — CURSANDO</span>
-              <strong class="about__education-course">
+              <span class="about__education-label" data-i18n="about.eduLabel"
+                >FORMAÇÃO • 2022 — CURSANDO</span
+              >
+              <strong
+                class="about__education-course"
+                data-i18n="about.eduCourse"
+              >
                 Matemática Aplicada e Computacional
               </strong>
-              <span class="about__education-school">
+              <span class="about__education-school" data-i18n="about.eduSchool">
                 Universidade Federal de Sergipe (UFS)
               </span>
             </div>
@@ -178,9 +194,13 @@
 
         <div class="about__milestones">
           <div class="about__milestone">
-            <span class="about__milestone-year">12 ANOS</span>
-            <h3 class="about__milestone-title">Primeiros códigos</h3>
-            <p class="about__milestone-desc">
+            <span class="about__milestone-year" data-i18n="about.m1Year"
+              >12 ANOS</span
+            >
+            <h3 class="about__milestone-title" data-i18n="about.m1Title">
+              Primeiros códigos
+            </h3>
+            <p class="about__milestone-desc" data-i18n="about.m1Desc">
               Comecei cedo na programação explorando lógica e tecnologia na
               prática.
             </p>
@@ -188,8 +208,10 @@
 
           <div class="about__milestone">
             <span class="about__milestone-year">2021</span>
-            <h3 class="about__milestone-title">Desenvolvimento Web</h3>
-            <p class="about__milestone-desc">
+            <h3 class="about__milestone-title" data-i18n="about.m2Title">
+              Desenvolvimento Web
+            </h3>
+            <p class="about__milestone-desc" data-i18n="about.m2Desc">
               Foco em aplicações web, interfaces responsivas e fundamentos
               sólidos de front-end e back-end.
             </p>
@@ -197,8 +219,10 @@
 
           <div class="about__milestone">
             <span class="about__milestone-year">2022</span>
-            <h3 class="about__milestone-title">Projetos em Produção</h3>
-            <p class="about__milestone-desc">
+            <h3 class="about__milestone-title" data-i18n="about.m3Title">
+              Projetos em Produção
+            </h3>
+            <p class="about__milestone-desc" data-i18n="about.m3Desc">
               Primeiras entregas reais como freelancer — landing pages, CRUDs e
               bancos de dados.
             </p>
@@ -206,8 +230,10 @@
 
           <div class="about__milestone">
             <span class="about__milestone-year">2023</span>
-            <h3 class="about__milestone-title">Mercado Formal</h3>
-            <p class="about__milestone-desc">
+            <h3 class="about__milestone-title" data-i18n="about.m4Title">
+              Mercado Formal
+            </h3>
+            <p class="about__milestone-desc" data-i18n="about.m4Desc">
               Entrada na DITIN e evolução contínua em sistemas públicos, mobile
               e projetos de impacto estadual.
             </p>
@@ -231,6 +257,7 @@
           class="project__filters"
           role="group"
           aria-label="Filtrar projetos por categoria"
+          data-i18n-aria="projects.filters"
         >
           <button
             type="button"
@@ -238,7 +265,8 @@
             data-filter="featured"
             aria-pressed="true"
           >
-            Destaques <span class="project__filter-count">14</span>
+            <span data-i18n="filter.featured">Destaques</span>
+            <span class="project__filter-count">14</span>
           </button>
           <button
             type="button"
@@ -278,7 +306,8 @@
             data-filter="all"
             aria-pressed="false"
           >
-            Todos <span class="project__filter-count">58</span>
+            <span data-i18n="filter.all">Todos</span>
+            <span class="project__filter-count">58</span>
           </button>
         </div>
       </div>
@@ -304,11 +333,15 @@
       aria-labelledby="experiencia-titulo"
     >
       <div class="experience__intro">
-        <span class="experience__sub">// TRAJETÓRIA</span>
-        <h2 class="experience__title" id="experiencia-titulo">
+        <span class="experience__sub" data-i18n="exp.sub">// TRAJETÓRIA</span>
+        <h2
+          class="experience__title"
+          id="experiencia-titulo"
+          data-i18n="exp.title"
+        >
           Experiência Profissional
         </h2>
-        <p class="experience__text">
+        <p class="experience__text" data-i18n="exp.text">
           Minha evolução no mercado de tecnologia, das primeiras entregas como
           freelancer a sistemas públicos e produtos digitais em produção.
         </p>
@@ -324,19 +357,25 @@
                   <span class="experience__num">01</span>
                   <span class="experience__period">
                     <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-                    17/08/2026 — Atualmente
+                    <span data-i18n="exp.1.period">17/08/2026 — Atualmente</span>
                   </span>
-                  <span class="experience__status">ATUAL</span>
+                  <span class="experience__status" data-i18n="exp.1.status"
+                    >ATUAL</span
+                  >
                 </div>
-                <h3 class="experience__role">Desenvolvedor Full Stack</h3>
-                <p class="experience__company">EMGETIS (Governo de Sergipe)</p>
+                <h3 class="experience__role" data-i18n="exp.1.role">
+                  Desenvolvedor Full Stack
+                </h3>
+                <p class="experience__company" data-i18n="exp.1.company">
+                  EMGETIS (Governo de Sergipe)
+                </p>
               </div>
               <div class="experience__icon" aria-hidden="true">
                 <i class="fa-solid fa-building-columns"></i>
               </div>
             </div>
 
-            <p class="experience__desc">
+            <p class="experience__desc" data-i18n="exp.1.desc">
               Atuação como desenvolvedor Full Stack na criação de um novo
               sistema de e-mail institucional, no desenvolvimento do projeto Gol
               da Gente e na construção e evolução de diversos sites e portais do
@@ -345,9 +384,9 @@
 
             <div class="experience__tags">
               <span>FULL STACK</span>
-              <span>SISTEMA DE E-MAIL</span>
+              <span data-i18n="exp.1.t2">SISTEMA DE E-MAIL</span>
               <span>GOL DA GENTE</span>
-              <span>PORTAIS DO ESTADO</span>
+              <span data-i18n="exp.1.t4">PORTAIS DO ESTADO</span>
             </div>
           </article>
         </li>
@@ -361,10 +400,12 @@
                   <span class="experience__num">02</span>
                   <span class="experience__period">
                     <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-                    09/01/2026 — 30/06/2026
+                    <span data-i18n="exp.2.period">09/01/2026 — 30/06/2026</span>
                   </span>
                 </div>
-                <h3 class="experience__role">Desenvolvedor Mobile &amp; Produto</h3>
+                <h3 class="experience__role" data-i18n="exp.2.role">
+                  Desenvolvedor Mobile &amp; Produto
+                </h3>
                 <p class="experience__company">Ia Grow</p>
               </div>
               <div class="experience__icon" aria-hidden="true">
@@ -372,7 +413,7 @@
               </div>
             </div>
 
-            <p class="experience__desc">
+            <p class="experience__desc" data-i18n="exp.2.desc">
               Atuação com voz ativa principalmente no desenvolvimento do
               aplicativo KipperFit (publicado na App Store) e sua landing page,
               além de participação em palestras e reuniões com clientes
@@ -386,14 +427,14 @@
               class="experience__link"
             >
               <i class="fa-brands fa-apple" aria-hidden="true"></i>
-              Ver KipperFit na App Store
+              <span data-i18n="exp.2.link">Ver KipperFit na App Store</span>
             </a>
 
             <div class="experience__tags">
               <span>REACT NATIVE</span>
               <span>TYPESCRIPT</span>
               <span>MOBILE</span>
-              <span>PRODUTO &amp; NEGÓCIO</span>
+              <span data-i18n="exp.2.t4">PRODUTO &amp; NEGÓCIO</span>
             </div>
           </article>
         </li>
@@ -407,11 +448,13 @@
                   <span class="experience__num">03</span>
                   <span class="experience__period">
                     <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-                    2023 — 07/01/2026
+                    <span data-i18n="exp.3.period">2023 — 07/01/2026</span>
                   </span>
                 </div>
-                <h3 class="experience__role">Desenvolvedor Full Stack</h3>
-                <p class="experience__company">
+                <h3 class="experience__role" data-i18n="exp.3.role">
+                  Desenvolvedor Full Stack
+                </h3>
+                <p class="experience__company" data-i18n="exp.3.company">
                   DITIN — Diretoria de Tecnologia da Informação (Prefeitura de
                   São Cristóvão/SE)
                 </p>
@@ -421,7 +464,7 @@
               </div>
             </div>
 
-            <p class="experience__desc">
+            <p class="experience__desc" data-i18n="exp.3.desc">
               Desenvolvimento Full Stack atuando tanto no front-end quanto no
               back-end de sistemas públicos municipais — incluindo Portal de
               Aplicações, Emprega+, Portal da Prefeitura, Casa Feliz,
@@ -452,7 +495,9 @@
                     2022
                   </span>
                 </div>
-                <h3 class="experience__role">Desenvolvedor Web Freelancer</h3>
+                <h3 class="experience__role" data-i18n="exp.4.role">
+                  Desenvolvedor Web Freelancer
+                </h3>
                 <p class="experience__company">Freelance</p>
               </div>
               <div class="experience__icon" aria-hidden="true">
@@ -460,7 +505,7 @@
               </div>
             </div>
 
-            <p class="experience__desc">
+            <p class="experience__desc" data-i18n="exp.4.desc">
               Desenvolvimento de landing pages, criação de sistemas CRUD e
               organização de bancos de dados para empresas, marcando o início
               das minhas entregas reais em produção.
@@ -468,8 +513,8 @@
 
             <div class="experience__tags">
               <span>LANDING PAGES</span>
-              <span>CRUDS</span>
-              <span>BANCO DE DADOS</span>
+              <span data-i18n="exp.4.t2">CRUDS</span>
+              <span data-i18n="exp.4.t3">BANCO DE DADOS</span>
               <span>HTML / CSS / JS</span>
             </div>
           </article>
@@ -479,7 +524,9 @@
 
     <section class="services" id="skills">
       <div class="services__header">
-        <h2 class="services__title">Minhas Habilidades</h2>
+        <h2 class="services__title" data-i18n="skills.title">
+          Minhas Habilidades
+        </h2>
         <div class="services__buttons">
           <div
             class="services__button services__button--active"
@@ -498,7 +545,7 @@
     <footer class="footer">
       <div class="footer__top">
         <div class="footer__header">
-          <span>Me encontre aqui:</span>
+          <span data-i18n="footer.findMe">Me encontre aqui:</span>
           <div class="footer__socials">
             <a
               href="https://github.com/vitorlima-vsl"
@@ -549,6 +596,7 @@
               href="mailto:vitorsawada2002@gmail.com"
               class="footer__social"
               aria-label="Enviar e-mail"
+              data-i18n-aria="footer.email"
             >
               <div class="footer__line" aria-hidden="true"></div>
               <div class="footer__play" aria-hidden="true">
@@ -579,29 +627,45 @@
           </div>
           <span>VL</span>
           <div class="footer__text">
-            <div>DESENVOLVEDOR</div>
-            FULL STACK
+            <div data-i18n="logo.line1">DESENVOLVEDOR</div>
+            <div data-i18n="logo.line2">FULL STACK</div>
           </div>
         </div>
-        <nav class="footer__navigation" aria-label="Navegação do rodapé">
+        <nav
+          class="footer__navigation"
+          aria-label="Navegação do rodapé"
+          data-i18n-aria="footer.nav"
+        >
           <ul class="header__list">
             <li class="header__item">
-              <a href="#sobre">SOBRE</a>
+              <a href="#sobre" data-i18n="nav.about">SOBRE</a>
             </li>
             <li class="header__item">
-              <a href="#projetos">PROJETOS</a>
+              <a href="#projetos" data-i18n="nav.projects">PROJETOS</a>
             </li>
             <li class="header__item">
-              <a href="#experiencia">EXPERIÊNCIA</a>
+              <a href="#experiencia" data-i18n="nav.experience">EXPERIÊNCIA</a>
             </li>
             <li class="header__item">
-              <a href="#skills">HABILIDADES</a>
+              <a href="#skills" data-i18n="nav.skills">HABILIDADES</a>
             </li>
           </ul>
         </nav>
         <div class="footer__copy">
           <span>VITOR DOS SANTOS LIMA</span>
-          <span>© 2026 | TODOS OS DIREITOS RESERVADOS</span>
+          <span data-i18n="footer.rights"
+            >© 2026 | TODOS OS DIREITOS RESERVADOS</span
+          >
+          <a
+            id="footer-cv-btn"
+            href="docs/Resume_Vitor_Lima_EN.pdf"
+            download="Resume_Vitor_Lima_EN.pdf"
+            class="footer__cv-btn"
+            aria-label="Baixar currículo em inglês (PDF)"
+          >
+            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+            <span class="footer__cv-label">CV em Inglês (PDF)</span>
+          </a>
         </div>
       </div>
     </footer>
