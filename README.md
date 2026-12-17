@@ -1,23 +1,63 @@
-<!-- Stats -->
-<div align="center">
+# Vitor S. Lima
 
-![JJ GH Top Langs](https://jj-ghtoplangs.alwaysdata.net/toplangs?user=vitorlima-vsl&limit=8&hide=mdx&bordercolor=22779b)
+**Desenvolvedor Full Stack • Mobile • UI/UX**
 
-</br>
-</div>
+Sergipe, Brasil · [Portfólio](https://vitorlima-vsl.github.io/vitorlima-vsl/) · [LinkedIn](https://www.linkedin.com/in/vitorlima-vsl/) · [Currículo (PT)](https://vitorlima-vsl.github.io/vitorlima-vsl/docs/Curriculo_Vitor_Lima.pdf) · [Resume (EN)](https://vitorlima-vsl.github.io/vitorlima-vsl/docs/Resume_Vitor_Lima_EN.pdf) · [vitorsawada2002@gmail.com](mailto:vitorsawada2002@gmail.com)
 
+---
 
-<!-- Tech Stack -->
-<div align="center">
-  
-## 💻 Tech Stack ⚡
-![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![Bootstrap](https://img.shields.io/badge/Bootstrap-%23563D7C.svg?style=for-the-badge&logo=bootstrap&logoColor=white) ![Laravel](https://img.shields.io/badge/Laravel-%23FF2D20.svg?style=for-the-badge&logo=Laravel&logoColor=white) ![PHP](https://img.shields.io/badge/PHP-%23CB3837.svg?style=for-the-badge&logo=PHP&logoColor=white) ![Vue.js](https://img.shields.io/badge/vue.js-6DA55F?style=for-the-badge&logo=vue.js&logoColor=white) ![Nuxt.js](https://img.shields.io/badge/nuxt.js-689D5B?style=for-the-badge&logo=nuxt.js&logoColor=white) ![API](https://img.shields.io/badge/API-%2308171E.svg?style=for-the-badge&logo=mediapipe&logoColor=white) ![Java](https://img.shields.io/badge/Java-%23F7DF1E.svg?style=for-the-badge&logo=java&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![NPM](https://img.shields.io/badge/NPM-%23CB3837.svg?style=for-the-badge&logo=npm&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white)  ![C++](https://img.shields.io/badge/c%2B%2B-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white)  ![C#](https://img.shields.io/badge/c%23-%2300599C.svg?style=for-the-badge&logo=csharp&logoColor=white) ![Unity](https://img.shields.io/badge/unity-%23121011.svg?style=for-the-badge&logo=unity&logoColor=white) ![Arduino](https://img.shields.io/badge/-Arduino-00979D?style=for-the-badge&logo=Arduino&logoColor=white) ![Raspberry Pi](https://img.shields.io/badge/-Raspberry_Pi-C51A4A?style=for-the-badge&logo=raspberry-pi) 
+### Resumo
 
+Programo desde os 12 anos, atuo com desenvolvimento web desde 2021 e coloco projetos reais em produção desde 2022. Tenho experiência prática em sistemas públicos municipais e estaduais, aplicativos mobile publicados na App Store e Google Play e soluções corporativas de autenticação e comunicação.
 
-</div>
+Atualmente curso **Matemática Aplicada e Computacional** na **Universidade Federal de Sergipe (UFS)** e atuo como Desenvolvedor Full Stack na **EMGETIS (Governo de Sergipe)**.
 
+---
 
+### Experiência Profissional
 
+**Desenvolvedor Full Stack** — *EMGETIS · Governo de Sergipe* `(Ago/2026 — Atualmente)`
+Atuação no novo sistema corporativo de e-mail institucional (**Expresso 3**), no aplicativo e plataforma **Gol da Gente** (integrado ao Gov.br), em soluções de identidade e diretório corporativo (**Keycloak SSO** e **LDAP**) e na evolução de mais de 40 sites e portais oficiais do Estado de Sergipe.
 
+**Desenvolvedor Mobile & Produto** — *Ia Grow* `(Jan/2026 — Jun/2026)`
+Atuação principal no desenvolvimento do aplicativo **[KipperFit](https://apps.apple.com/br/app/kipperfit/id6787291011)** (publicado na App Store) e sua landing page oficial, além de participação em palestras e reuniões com clientes contribuindo com visão técnica e direcionamento de negócio.
 
+**Desenvolvedor Full Stack** — *DITIN · Prefeitura de São Cristóvão/SE* `(2023 — Jan/2026)`
+Desenvolvimento front-end e back-end de sistemas públicos municipais — incluindo Portal de Aplicações, Emprega+, Portal da Prefeitura, Transparência, Catálogo Cultural, Casa Feliz e Formulários — da concepção à entrega em produção.
 
+**Desenvolvedor Web Freelancer** — *Freelance* `(2022)`
+Desenvolvimento de landing pages, sistemas CRUD e organização de bancos de dados para empresas.
+
+---
+
+### Projetos em Destaque
+
+| Projeto | Contexto | Stack / Acesso |
+| :--- | :--- | :--- |
+| **Gol da Gente** | Aplicativo e plataforma oficial (SEEL / EMGETIS) para troca de notas fiscais por ingressos digitais via QR Code, integrado ao Gov.br. | Mobile, Web, Gov.br · [Google Play](https://play.google.com/store/apps/details?id=br.emgetis.goldagente&hl=pt_BR) · [Portal](https://goldagente.se.gov.br/) |
+| **KipperFit** | Aplicativo para personal trainers (gestão de alunos, treinos, avaliações e progresso) e landing page oficial. | React Native, TypeScript · [App Store](https://apps.apple.com/br/app/kipperfit/id6787291011) · [Web](https://vitorlima-vsl.github.io/kipperfit-web/) |
+| **Expresso 3 & Keycloak SSO** | Nova geração do correio corporativo estadual e gestão centralizada de identidade (SSO / LDAP) da EMGETIS. | Full Stack, Keycloak, LDAP · [Expresso](https://emgetis.se.gov.br/expresso-livre/) |
+| **Portais do Estado de Sergipe** | Construção e evolução de 40+ portais oficiais sob o domínio `.se.gov.br` (Saúde, Segurança, Gestão e Infraestrutura). | Full Stack · [SES Saúde](https://saude.se.gov.br/) · [Polícia Civil](https://policiacivil.se.gov.br/) · [E-Doc](https://edocsergipe.se.gov.br/) |
+| **Portal de Aplicações & Emprega+** | Vitrine oficial de sistemas da DITIN e plataforma municipal de empregos e qualificação profissional. | Vue.js, Laravel, Tailwind · [Portal](https://ssa.saocristovao.se.gov.br/) · [Emprega+](https://empregamais.saocristovao.se.gov.br/) |
+| **Portais Municipais — DITIN** | Sistemas públicos de São Cristóvão/SE em produção (Prefeitura, Transparência, Mapa Cultural e Casa Feliz). | Laravel, PHP, Vue.js · [Prefeitura](https://www.saocristovao.se.gov.br/) · [Transparência](https://transparencia.saocristovao.se.gov.br/) |
+| **EMGETIS (Reimaginação) & FUFS** | Estudos e interfaces institucionais focados em arquitetura de informação, governança e UI/UX. | React, Tailwind, CSS, Vite · [EMGETIS UI](https://emgetis-gov.vercel.app/) · [FUFS](https://fundacao-ufs.vercel.app/) |
+
+> Catálogo completo com filtros interativos disponível no **[portfólio](https://vitorlima-vsl.github.io/vitorlima-vsl/#projetos)**.
+
+---
+
+### Habilidades Técnicas
+
+| Área | Tecnologias & Competências |
+| :--- | :--- |
+| **Front-End & Mobile** | HTML5, CSS3, JavaScript, TypeScript, React, Vue.js, Nuxt.js, Next.js, React Native, Expo, Tailwind CSS, Bootstrap, Vite, Inertia.js, WordPress |
+| **Back-End & Linguagens** | PHP, Laravel, Node.js, C#, .NET, Python, C, APIs REST *(atualmente estudando Rust)* |
+| **Banco de Dados, Infra & Segurança** | MySQL, PostgreSQL, Docker, CI/CD, Git / GitHub, Keycloak (SSO / OAuth2), LDAP |
+| **Engenharia & Produto** | Estrutura de Dados, Projeto e Análise de Algoritmos, Clean Architecture, POO, MVC / REST, Figma, UI/UX Design, Power BI |
+
+---
+
+### Formação & Idiomas
+
+- **Matemática Aplicada e Computacional** — Universidade Federal de Sergipe (UFS) · *2022 — Cursando*
+- **Idiomas:** Português (Nativo) · Inglês (Avançado)
